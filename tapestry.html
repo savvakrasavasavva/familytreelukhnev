@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гобелен рода Лухнёвых</title>
+<meta name="description" content="Род Лухнёвых вышивкой на стене: 290 человек на ветвях от корня.">
+<style>
+:root{--paper:#EDEDE9;--card:#FBFBF8;--ink:#1B1B1A;--soft:#6E6E68;--rail:#C0392B;
+--stamp:#2C4A6E;--rule:#CFCFC8;
+--serif:Georgia,"PT Serif","Times New Roman",serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+font-size:16px;line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px 12px;border-bottom:1px solid var(--rule);position:relative;
+background:var(--paper);flex:none}
+h1{font-family:var(--serif);font-size:20px;font-weight:400;margin:0;padding-right:110px}
+h1 em{font-style:normal;color:var(--rail)}
+.sub{font-size:11px;color:var(--soft);font-family:var(--mono);margin-top:3px;min-height:16px}
+#langrow{position:absolute;top:12px;right:20px}
+#lang,#wallpick,#q{font:inherit;font-size:12.5px;padding:4px 7px;border:1px solid var(--rule);
+background:var(--card);color:inherit;border-radius:2px}
+#q{min-width:190px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{padding:5px 10px;border:1px solid var(--rule);background:transparent;border-radius:2px;
+font:inherit;font-size:12.5px;color:var(--ink);text-decoration:none;display:inline-block;cursor:pointer}
+.chip:hover{border-color:var(--stamp)}
+.sep{width:1px;align-self:stretch;background:var(--rule);margin:0 2px}
+
+#room{flex:1;position:relative;min-height:0;overflow:hidden;background:#1c2922}
+#room::after{content:'';position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse at 50% 48%,transparent 46%,rgba(3,7,5,.36) 76%,rgba(2,4,3,.7) 100%)}
+#cloth{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;
+-webkit-user-select:none}
+#cloth.drag{cursor:grabbing}
+#hint{position:absolute;z-index:1;left:12px;bottom:8px;margin:0;font-size:11px;color:#b9b496;
+font-family:var(--mono);pointer-events:none;text-shadow:0 1px 2px #000}
+
+.cast{fill:#040705;opacity:.4}
+.bark{fill:#b2ac97;stroke:#48463a;stroke-width:1.2;stroke-linejoin:round}
+.shade,.hl,.crack{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shade{stroke:#827d6b;opacity:.85}
+.hl{stroke:#d5cfbb;opacity:.8}
+.crack{stroke:#524e3d;stroke-width:1;opacity:.75}
+.knot{fill:#898472;stroke:#48463a;stroke-width:1}
+.twig{fill:none;stroke:#9c9884;stroke-linecap:round}
+.twig.mid{stroke-width:2.7}
+.twig.thin{stroke-width:1.3}
+.sprig{fill:#bab6a1;stroke:#6a6756;stroke-width:.5}
+.cord{fill:none;stroke:#80682f;stroke-width:5;stroke-linecap:round}
+.cord.twist{stroke:#d6bb72;stroke-width:2.2;stroke-dasharray:5 6}
+.guessline{fill:none;stroke:#c6c1aa;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 13}
+.lit{filter:drop-shadow(0 0 7px rgba(255,214,107,.8))}
+.lit .bark{fill:#e6cc78;stroke:#6d551c}
+.lit .shade{stroke:#b5913c}
+.lit .hl{stroke:#fff0bb}
+.lit .knot{fill:#c6a34e}
+.guessline.lit{stroke:#ffe9a6}
+
+.leaf{fill:#6f7b49;stroke:#28321a;stroke-width:.8}
+.goldleaf{fill:#b0914a;stroke:#3d2d0e;stroke-width:.9}
+.goldleaf.dim{fill:#8b7138}
+.vein{stroke:#e0cd92;stroke-width:.7;stroke-dasharray:2 1.5;fill:none}
+.berry{fill:#a03a2a;stroke:#47120d;stroke-width:.9}
+.glint{fill:#e6ab97}
+
+.person{cursor:pointer}
+.person:focus{outline:none}
+.halo{fill:rgba(8,14,10,.3);stroke:transparent;stroke-width:3}
+.person:hover .halo,.person:focus-visible .halo{stroke:#ffe9a6}
+.person.sel .halo{stroke:#ffe9a6;stroke-width:4;filter:drop-shadow(0 0 10px #ffd86b)}
+.backing{fill:#141d17}
+.person image{filter:sepia(.55) saturate(.8) contrast(.94) brightness(.92)}
+.edge{stroke:#251a10;stroke-width:1.1;stroke-linejoin:round}
+.ln{fill:none;stroke:#5c3b29;stroke-width:1;stroke-linecap:round}
+.fold-line{fill:none;stroke:#1d140c;stroke-width:1.2;opacity:.45}
+.eye{fill:#34241a}
+.blush{fill:#a9715a;opacity:.24}
+.umbra{fill:#1b0f08;opacity:.24}
+.sheen{fill:none;stroke:#f3e6c4;stroke-width:3;stroke-linecap:round;opacity:.16}
+.roll{fill:none;stroke:#d6bb72;stroke-width:3;stroke-dasharray:5 3}
+.band{fill:none;stroke:#b8964c;stroke-width:3.4;stroke-linecap:round}
+.feather{fill:none;stroke:#d9d2bb;stroke-width:2.6;stroke-linecap:round}
+.fur{fill:none;stroke:#6b543a;stroke-width:8;stroke-linecap:round;stroke-dasharray:1.5 2.2}
+.dot{fill:#e4dcc2}
+.scroll{fill:#cdc199;stroke:#574a2b;stroke-width:1.1;stroke-linejoin:round}
+.scroll.back{fill:#998b65}
+.nm,.yr,.motto{font-family:"PT Serif",Georgia,serif;text-anchor:middle}
+.nm{font-size:13px;font-weight:700;fill:#2a1f12;letter-spacing:.6px}
+.nm.nm2{font-size:10px;font-weight:400;letter-spacing:.8px}
+.nm.maiden{font-size:10px;font-weight:400;font-style:italic;fill:#4a3b21;letter-spacing:0}
+.yr{font-size:10.5px;fill:#6b2c14;letter-spacing:1px}
+.repeat{opacity:.62}
+.again{font-family:var(--serif);font-style:italic;font-size:11px;fill:#d8d0b2;text-anchor:middle}
+
+.title{font-family:var(--serif);font-size:42px;fill:#d9d1b3;text-anchor:middle;letter-spacing:8px}
+.subtitle{font-family:var(--serif);font-style:italic;font-size:18px;fill:#aca78c;text-anchor:middle}
+.motto{font-size:17px;font-weight:700;fill:#2a1f12;letter-spacing:4px}
+.crest-field{fill:#c3bca2;stroke:#4d4636;stroke-width:4}
+.crest-stitch{fill:none;stroke:#6a6149;stroke-width:1.2;stroke-dasharray:4 4}
+.crest-tree{fill:none;stroke:#2f4432;stroke-width:5;stroke-linecap:round}
+.wave{fill:none;stroke:#3f5c80;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 3}
+
+#card{position:absolute;z-index:2;right:16px;bottom:16px;width:min(320px,calc(100% - 32px));
+background:var(--card);border:1.5px solid #8b6b2c;border-radius:3px;padding:14px 16px;
+box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#card h2{font-family:var(--serif);font-size:17px;font-weight:400;margin:0 26px 2px 0;line-height:1.3}
+#card p{margin:2px 0;font-size:12.5px;color:var(--soft)}
+#card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#card .x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;
+color:var(--soft);cursor:pointer}
+
+@media (max-width:640px){
+  header{padding:10px 12px}
+  #langrow{top:8px;right:12px}
+  .sep,#zin,#zout{display:none}
+  #wallpick,#q{flex:1 1 140px;min-width:0}
+  #hint,.sub{display:none}
+  h1{font-size:17px}
+  .chip{padding:4px 8px;font-size:12px}
+  .bar{gap:6px;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div id="langrow">
+    <select id="lang" aria-label="Язык / Language">
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+  <h1 id="h1">Гобелен рода <em>Лухнёвых</em></h1>
+  <div class="sub" id="sub"></div>
+  <div class="bar">
+    <a class="chip plain" id="treelink" href="index.html">Дерево</a>
+    <a class="chip plain" id="peoplelink" href="people.html">Люди</a>
+    <a class="chip plain" id="maplink" href="map.html">Карта</a>
+    <a class="chip plain" id="storieslink" href="stories.html">Истории</a>
+    <a class="chip plain" id="photoslink" href="photos.html">Снимки</a>
+    <span class="sep"></span>
+    <select id="wallpick" aria-label="Полотно"></select>
+    <input type="search" id="q" list="names" placeholder="Найти на гобелене" aria-label="Найти на гобелене">
+    <datalist id="names"></datalist>
+    <button class="chip plain" id="zout" type="button" aria-label="Уменьшить">−</button>
+    <button class="chip plain" id="zin" type="button" aria-label="Увеличить">+</button>
+    <button class="chip plain" id="fit" type="button">Всё полотно</button>
+  </div>
+</header>
+<main id="room">
+  <svg id="cloth" role="img" aria-label="Гобелен с родословным древом"></svg>
+  <aside id="card" hidden></aside>
+  <p id="hint"></p>
+</main>
+<script>
+const PEOPLE={"AG001":{"s":"М","n":["Андрей","Евгеньевич","Агафонов"],"y":"1973","ne":["Andrey","Yevgenyevich","Agafonov"],"guess":1},"AG002":{"s":"Ж","n":["Дарья","Андреевна","Агафонова"],"y":"1995","ne":["Darya","Andreyevna","Agafonova"]},"AG003":{"s":"М","n":["Евгений","Агафонов"],"y":"","ne":["Yevgeny","Agafonov"],"dos":1},"AG005":{"s":"М","n":["Антон","Андреевич","Агафонов"],"y":"2001","ne":["Anton","Andreyevich","Agafonov"]},"AG006":{"s":"Ж","n":["Дина","Агафонова"],"y":"","ne":["Dina","Agafonova"]},"AH001":{"s":"М","n":["Габидулла","Ахмадуллин"],"y":"1904–1942","ne":["Gabidulla","Akhmadullin"],"guess":1,"dos":1},"AH002":{"s":"Ж","n":["Загира","Ахмадуллина"],"y":"1906–1948","ne":["Zagira","Akhmadullina"],"dos":1},"AH003":{"s":"М","n":["Сибгай","Ахмадуллин"],"y":"1877","ne":["Sibgay","Akhmadullin"],"dos":1},"AY003":{"s":"М","n":["Ахметшариф","Абуталипович","Аюпов"],"y":"1927–1983","ne":["Akhmetsharif","Abutalipovich","Ayupov"],"dos":1},"AY004":{"s":"Ж","n":["Кашифа","Габидулловна","Аюпова"],"y":"1922–1986","ne":["Kashifa","Gabidullovna","Ayupova"],"dos":1},"BW001":{"s":"Ж","n":["Bronisława","Leokadia","Daniloff"],"y":"1920","m":"Bawolik","ne":["Bronisława","Leokadia","Daniloff"],"me":"Bawolik","dos":1},"BW002":{"s":"М","n":["Ludwik","Bawolik"],"y":"1843–1922","ne":["Ludwik","Bawolik"],"dos":1},"BW003":{"s":"Ж","n":["Marianna","Purta"],"y":"1855","ne":["Marianna","Purta"],"dos":1},"BW004":{"s":"М","n":["Jan","Kornacki"],"y":"† 1911","ne":["Jan","Kornacki"],"dos":1},"BW005":{"s":"Ж","n":["Marianna Ludwika","Osuchowska"],"y":"1850–1925","ne":["Marianna Ludwika","Osuchowska"],"dos":1},"BW006":{"s":"М","n":["Wiktor Józef","Bawolik"],"y":"1873","ne":["Wiktor Józef","Bawolik"],"dos":1},"BW007":{"s":"Ж","n":["Franciszka Marianna","Bawolik"],"y":"1886","m":"Kornacka","ne":["Franciszka Marianna","Bawolik"],"me":"Kornacka","dos":1},"BW008":{"s":"М","n":["Konstanty","Bawolik"],"y":"1876–1927","ne":["Konstanty","Bawolik"],"dos":1},"BW009":{"s":"Ж","n":["Leokadia Maria","Bawolik"],"y":"1908–1908","ne":["Leokadia Maria","Bawolik"],"dos":1},"BW010":{"s":"Ж","n":["Maria Felicja","Bawolik"],"y":"1909–1909","ne":["Maria Felicja","Bawolik"],"dos":1},"BW011":{"s":"М","n":["Stanisław Tadeusz","Bawolik"],"y":"1910","ne":["Stanisław Tadeusz","Bawolik"],"dos":1},"BW012":{"s":"М","n":["Roman Józef","Bawolik"],"y":"1912","ne":["Roman Józef","Bawolik"],"dos":1},"BW013":{"s":"М","n":["Ludwik Stefan","Bawolik"],"y":"1904","ne":["Ludwik Stefan","Bawolik"],"dos":1},"BW014":{"s":"Ж","n":["Bronisława Franciszka","Bawolik"],"y":"1875–1875","ne":["Bronisława Franciszka","Bawolik"],"dos":1},"BW015":{"s":"Ж","n":["Elżbieta Marianna","Bawolik"],"y":"1877–1877","ne":["Elżbieta Marianna","Bawolik"],"dos":1},"BW016":{"s":"Ж","n":["Marianna","Bawolik"],"y":"† 1940","m":"Damentka","ne":["Marianna","Bawolik"],"me":"Damentka","dos":1},"BW017":{"s":"Ж","n":["Leokadia","Bawolik"],"y":"1922–1944","ne":["Leokadia","Bawolik"],"dos":1},"BW018":{"s":"М","n":["Maciej","Bawolik"],"y":"† 1851","ne":["Maciej","Bawolik"],"dos":1},"BW019":{"s":"Ж","n":["Elżbieta","Górska"],"y":"","ne":["Elżbieta","Górska"],"dos":1},"BW020":{"s":"М","n":["Tomasz","Bawolik"],"y":"† 1825","ne":["Tomasz","Bawolik"],"dos":1},"BW021":{"s":"Ж","n":["Urszula","Sopalska"],"y":"","ne":["Urszula","Sopalska"],"dos":1},"BW026":{"s":"Ж","n":["Józefa","Urbańska"],"y":"† 1867","ne":["Józefa","Urbańska"],"dos":1},"BW027":{"s":"М","n":["Józef Stanisław","Bawolik"],"y":"1867–1868","ne":["Józef Stanisław","Bawolik"],"dos":1},"BW028":{"s":"М","n":["Antoni","Bawolik"],"y":"1839–1879","ne":["Antoni","Bawolik"],"dos":1},"BW029":{"s":"Ж","n":["Marianna","Bawolik"],"y":"1830","ne":["Marianna","Bawolik"],"dos":1},"BW030":{"s":"М","n":["Stanisław","Bawolik"],"y":"1832","ne":["Stanisław","Bawolik"],"dos":1},"BW031":{"s":"М","n":["Ignacy","Bawolik"],"y":"1834–1870","ne":["Ignacy","Bawolik"],"dos":1},"BW032":{"s":"Ж","n":["Maryanna Jadwiga","Bawolik"],"y":"1917","ne":["Maryanna Jadwiga","Bawolik"],"dos":1},"BW033":{"s":"Ж","n":["Helena Konstancja","Bawolik"],"y":"1920","ne":["Helena Konstancja","Bawolik"],"dos":1},"BW034":{"s":"Ж","n":["Ludwika Felicja","Bawolik"],"y":"1922–1924","ne":["Ludwika Felicja","Bawolik"],"dos":1},"BW035":{"s":"Ж","n":["Elżbieta Ludwika","Bawolik"],"y":"1924–1924","ne":["Elżbieta Ludwika","Bawolik"],"dos":1},"BW036":{"s":"М","n":["Wiktor Stanisław","Kornacki"],"y":"1884","ne":["Wiktor Stanisław","Kornacki"],"dos":1},"BW039":{"s":"М","n":["Józef","Osuchowski"],"y":"† 1857","ne":["Józef","Osuchowski"],"dos":1},"BW040":{"s":"Ж","n":["Józefa Bogumiła","Makarewicz"],"y":"1810","ne":["Józefa Bogumiła","Makarewicz"],"dos":1},"BW041":{"s":"М","n":["Jan","Książek"],"y":"† 1883","ne":["Jan","Książek"],"dos":1},"BW042":{"s":"М","n":["Jan Józef","Książek"],"y":"1877","ne":["Jan Józef","Książek"],"dos":1},"BW043":{"s":"Ж","n":["Katarzyna","Osuchowska"],"y":"1833–1841","ne":["Katarzyna","Osuchowska"],"dos":1},"BW044":{"s":"Ж","n":["Julianna Marianna","Osuchowska"],"y":"1836–1909","ne":["Julianna Marianna","Osuchowska"],"dos":1},"BW045":{"s":"Ж","n":["Wiktoria Eleonora","Osuchowska"],"y":"1839–1848","ne":["Wiktoria Eleonora","Osuchowska"],"dos":1},"BW046":{"s":"Ж","n":["Florentyna Domicella","Osuchowska"],"y":"1846–1848","ne":["Florentyna Domicella","Osuchowska"],"dos":1},"BW047":{"s":"М","n":["Ludwik","Książek"],"y":"1879","ne":["Ludwik","Książek"],"dos":1},"BW048":{"s":"Ж","n":["Teofila Joanna","Osuchowska"],"y":"1831–1874","ne":["Teofila Joanna","Osuchowska"],"dos":1},"BW049":{"s":"М","n":["Julian","Osuchowski"],"y":"1844","ne":["Julian","Osuchowski"],"dos":1},"BW050":{"s":"М","n":["Adam","Bawolik"],"y":"","ne":["Adam","Bawolik"],"dos":1},"BW053":{"s":"М","n":["Franciszek","Osuchowski"],"y":"† 1838","ne":["Franciszek","Osuchowski"],"dos":1},"BW054":{"s":"Ж","n":["Anna","Januszewska"],"y":"","ne":["Anna","Januszewska"],"dos":1},"BW057":{"s":"Ж","n":["Marianna","Ulinowska"],"y":"† 1828","ne":["Marianna","Ulinowska"],"dos":1},"BW058":{"s":"М","n":["Antoni","Osuchowski"],"y":"1837–1848","ne":["Antoni","Osuchowski"],"dos":1},"BW062":{"s":"М","n":["Jan","Osuchowski"],"y":"","ne":["Jan","Osuchowski"],"dos":1},"BW063":{"s":"М","n":["Mikołaj","Osuchowski"],"y":"† 1901","ne":["Mikołaj","Osuchowski"],"dos":1},"BW065":{"s":"Ж","n":["Franciszka","Osuchowska"],"y":"","ne":["Franciszka","Osuchowska"],"dos":1},"BW066":{"s":"М","n":["Andrzej","Osuchowski"],"y":"","ne":["Andrzej","Osuchowski"],"dos":1},"BW067":{"s":"Ж","n":["Rozalia","Osuchowska"],"y":"","ne":["Rozalia","Osuchowska"],"dos":1},"D001":{"s":"М","n":["Прокофий","Данилов"],"y":"","ne":["Prokofy","Danilov"],"dos":1},"D002":{"s":"М","n":["Леонид","Прокофьевич","Данилов"],"y":"1871–1928","ne":["Leonid","Prokofyevich","Danilov"],"dos":1},"D003":{"s":"М","n":["Яков","Прокофьевич","Данилов"],"y":"","ne":["Yakov","Prokofyevich","Danilov"]},"D004":{"s":"М","n":["Иван","Прокофьевич","Данилов"],"y":"","ne":["Ivan","Prokofyevich","Danilov"],"dos":1},"D005":{"s":"Ж","n":["[имя неизвестно]","Прокофьевна","Данилова"],"y":"","ne":["[given name unknown]","Prokofyevna","Danilova"],"dos":1},"D006":{"s":"Ж","n":["Евдокия","Семёновна","Данилова"],"y":"1875–1954","m":"Топчий","ne":["Yevdokia","Semyonovna","Danilova"],"me":"Topchiy","dos":1,"img":"photos/o/KD0036.jpg"},"D007":{"s":"Ж","n":["Елена","Леонидовна","Лысова"],"y":"1896–1946","m":"Данилова","ne":["Elena","Leonidovna","Lysova"],"me":"Danilova","dos":1},"D008":{"s":"М","n":["Семён","Леонидович","Данилов"],"y":"1898–1983","ne":["Semyon","Leonidovich","Danilov"],"dos":1,"img":"photos/o/KD1301.jpg"},"D009":{"s":"М","n":["Владимир","Леонидович","Данилов"],"y":"1902","ne":["Vladimir","Leonidovich","Danilov"],"dos":1},"D010":{"s":"Ж","n":["Раиса","Леонидовна","Ризен"],"y":"1904","m":"Данилова","ne":["Raisa","Leonidovna","Rizen"],"me":"Danilova","dos":1,"img":"photos/o/KD0871.jpg"},"D011":{"s":"Ж","n":["Вера","Леонидовна","Данилова"],"y":"1906–1907","ne":["Vera","Leonidovna","Danilova"],"dos":1},"D012":{"s":"М","n":["Лысов"],"y":"","ne":["Lysov"],"dos":1},"D013":{"s":"Ж","n":["Elsie","Deena Hetherington","Daniloff"],"y":"1912–1985","m":"Henry","ne":["Elsie","Deena Hetherington","Daniloff"],"me":"Henry","dos":1},"D014":{"s":"М","n":["Jan","Ragnar Leonid","Daniloff"],"y":"1946–1974","ne":["Jan","Ragnar Leonid","Daniloff"],"dos":1,"img":"photos/o/KD1322.jpg"},"D015":{"s":"Ж","n":["Dunja","Elsie","Wood"],"y":"1949–2018","m":"Daniloff","ne":["Dunja","Elsie","Wood"],"me":"Daniloff","dos":1,"img":"photos/o/KD1327.jpg"},"D016":{"s":"М","n":["Roy J","Wood"],"y":"1948","ne":["Roy J","Wood"],"dos":1},"D017":{"s":"Ж","n":["Abigail","Charlotte","Wood"],"y":"1977","ne":["Abigail","Charlotte","Wood"]},"D018":{"s":"М","n":["James","Henry","Wood"],"y":"1980","ne":["James","Henry","Wood"]},"D019":{"s":"Ж","n":["Mel","Wood"],"y":"1980","ne":["Mel","Wood"]},"D020":{"s":"М","n":["[сын]"],"y":"2020","ne":["[son]"]},"DR001":{"s":"М","n":["Фёдор","Дружинин"],"y":"","ne":["Fyodor","Druzhinin"],"dos":1},"DR002":{"s":"М","n":["Юрий","Фёдорович","Дружинин"],"y":"1930","ne":["Yury","Fyodorovich","Druzhinin"],"dos":1},"DR003":{"s":"Ж","n":["Тамара","Макаровна","Дружинина"],"y":"","ne":["Tamara","Makarovna","Druzhinina"],"dos":1},"DR004":{"s":"Ж","n":["Людмила","Юрьевна","Дружинина"],"y":"1951","ne":["Lyudmila","Yuryevna","Druzhinina"],"dos":1},"DR005":{"s":"Ж","n":["Эльвира","Юрьевна","Дружинина"],"y":"","ne":["Elvira","Yuryevna","Druzhinina"],"dos":1},"DR006":{"s":"М","n":["Валентин"],"y":"","ne":["Valentin"],"dos":1},"DR007":{"s":"Ж","n":["Елена","Валентиновна"],"y":"1973–1998","ne":["Elena","Valentinovna"]},"DR008":{"s":"М","n":["Владислав"],"y":"","ne":["Vladislav"]},"DR009":{"s":"М","n":["Пётр"],"y":"","ne":["Pyotr"],"dos":1},"DR014":{"s":"М","n":["Данило","Васильевич","Дружинин"],"y":"1780","ne":["Danilo","Vasilyevich","Druzhinin"],"dos":1},"DR015":{"s":"Ж","n":["Анна","Ефимовна","Дружинина"],"y":"","ne":["Anna","Yefimovna","Druzhinina"],"dos":1},"DR016":{"s":"М","n":["Николай","Данилович","Дружинин"],"y":"1802","ne":["Nikolay","Danilovich","Druzhinin"],"dos":1},"DR017":{"s":"М","n":["Василий","Николаевич","Дружинин"],"y":"","ne":["Vasily","Nikolayevich","Druzhinin"],"dos":1},"DR018":{"s":"М","n":["Дмитрий","Николаевич","Дружинин"],"y":"","ne":["Dmitry","Nikolayevich","Druzhinin"],"dos":1},"DR019":{"s":"М","n":["Стефан","Николаевич","Дружинин"],"y":"","ne":["Stefan","Nikolayevich","Druzhinin"],"dos":1},"H001":{"s":"М","n":["Leonard","Edwin Howard","Henry"],"y":"1875–1936","ne":["Leonard","Edwin Howard","Henry"],"dos":1},"H002":{"s":"Ж","n":["Ellen","Elizabeth","Henry"],"y":"† 1945","m":"Patterson","ne":["Ellen","Elizabeth","Henry"],"me":"Patterson","dos":1},"H003":{"s":"М","n":["John","William","Henry"],"y":"","ne":["John","William","Henry"],"dos":1},"H004":{"s":"М","n":["William","Ernest Charles","Henry"],"y":"1874–1954","ne":["William","Ernest Charles","Henry"],"dos":1},"H005":{"s":"М","n":["Leonard","A. M.","Henry"],"y":"1910–1946","ne":["Leonard","A. M.","Henry"],"dos":1},"H006":{"s":"Ж","n":["Jane","Henry"],"y":"","ne":["Jane","Henry"],"dos":1},"H007":{"s":"Ж","n":["Grace","Evelyn","Henry"],"y":"1874–1957","m":"Evans","ne":["Grace","Evelyn","Henry"],"me":"Evans","dos":1},"H008":{"s":"Ж","n":["Beryl","Evelyn","Henry"],"y":"","ne":["Beryl","Evelyn","Henry"],"guess":1,"dos":1},"IS020":{"s":"М","n":["Яков","Петрович","Истомин"],"y":"","ne":["Yakov","Petrovich","Istomin"],"dos":1},"IS021":{"s":"М","n":["Игнатей","Яковлевич","Истомин"],"y":"","ne":["Ignatiy","Yakovlevich","Istomin"],"dos":1},"IS022":{"s":"М","n":["Варнава","Игнатьевич","Истомин"],"y":"1728","ne":["Varnava","Ignatyevich","Istomin"],"dos":1},"IS023":{"s":"М","n":["Яков","Игнатьевич","Истомин"],"y":"1737","ne":["Yakov","Ignatyevich","Istomin"],"dos":1},"IS024":{"s":"Ж","n":["Евдокия","Васильевна","Истомина"],"y":"1740","ne":["Yevdokia","Vasilyevna","Istomina"],"dos":1},"IS025":{"s":"М","n":["Иван","Яковлевич","Истомин"],"y":"1772","ne":["Ivan","Yakovlevich","Istomin"],"dos":1},"IS026":{"s":"Ж","n":["Наталья","Яковлевна","Истомина"],"y":"1782","ne":["Natalia","Yakovlevna","Istomina"],"dos":1},"IS027":{"s":"М","n":["Иван","Иванович","Истомин"],"y":"1812","ne":["Ivan","Ivanovich","Istomin"],"dos":1},"IS028":{"s":"М","n":["Андрей","Иванович","Истомин"],"y":"1815","ne":["Andrey","Ivanovich","Istomin"],"dos":1},"IS029":{"s":"М","n":["Пётр","Иванович","Истомин"],"y":"1820","ne":["Pyotr","Ivanovich","Istomin"],"dos":1},"IS030":{"s":"М","n":["Арефий","Андреевич","Истомин"],"y":"1848","ne":["Arefy","Andreyevich","Istomin"],"dos":1},"KH001":{"s":"Ж","n":["Альбина","Фаритовна","Хасанова"],"y":"1976","m":"Загртдинова","ne":["Albina","Faritovna","Khasanova"],"me":"Zagrtdinova"},"KH002":{"s":"Ж","n":["Руфина","Ильсуровна","Хасанова"],"y":"1996","ne":["Rufina","Ilsurovna","Khasanova"]},"KH003":{"s":"Ж","n":["Радмила","Робертовна","Хасанова"],"y":"2011","ne":["Radmila","Robertovna","Khasanova"]},"KH004":{"s":"М","n":["Фанур","Ханифович","Хасанов"],"y":"1941","ne":["Fanur","Khanifovich","Khasanov"],"guess":1,"dos":1},"KH005":{"s":"Ж","n":["Магира","Авзаловна","Хасанова"],"y":"1946","ne":["Magira","Avzalovna","Khasanova"],"guess":1,"dos":1},"KH006":{"s":"Ж","n":["Гульнара","Хасанова"],"y":"1965","ne":["Gulnara","Khasanova"]},"KH007":{"s":"М","n":["Фидарис","Хасанов"],"y":"1969","ne":["Fidaris","Khasanov"]},"KH008":{"s":"М","n":["Ильсур","Фанурович","Хасанов"],"y":"1971","ne":["Ilsur","Fanurovich","Khasanov"]},"KH009":{"s":"М","n":["Роберт"],"y":"","ne":["Robert"]},"KH011":{"s":"М","n":["Ханиф","Хасанов"],"y":"","ne":["Khanif","Khasanov"],"dos":1},"KH012":{"s":"Ж","n":["Минигуль","Хасанова"],"y":"1933","ne":["Minigul","Khasanova"],"guess":1,"dos":1},"KH013":{"s":"М","n":["Агзам","Хасанов"],"y":"","ne":["Agzam","Khasanov"],"guess":1,"dos":1},"L001":{"s":"М","n":["Дмитрий","Ефимович","Лухнёв"],"y":"1854–1927","ne":["Dmitry","Yefimovich","Lukhnev"],"guess":1,"dos":1},"L002":{"s":"Ж","n":["Евдокия","Фёдоровна","Лухнёва"],"y":"1868–1950","ne":["Yevdokia","Fyodorovna","Lukhneva"],"guess":1,"dos":1},"L003":{"s":"Ж","n":["Александра","Дмитриевна","Фёдорова"],"y":"1899–1999","m":"Лухнёва","ne":["Alexandra","Dmitrievna","Fyodorova"],"me":"Lukhneva","dos":1},"L004":{"s":"М","n":["Николай","Дмитриевич","Лухнёв"],"y":"1902–1942","ne":["Nikolay","Dmitrievich","Lukhnev"],"dos":1,"img":"photos/o/KD0038.jpg"},"L005":{"s":"М","n":["Алексей","Дмитриевич","Лухнёв"],"y":"1914–2002","ne":["Alexey","Dmitrievich","Lukhnev"],"dos":1},"L006":{"s":"М","n":["Павел","Дмитриевич","Лухнёв"],"y":"","ne":["Pavel","Dmitrievich","Lukhnev"],"dos":1},"L007":{"s":"М","n":["Владимир","Дмитриевич","Лухнёв"],"y":"1904–1932","ne":["Vladimir","Dmitrievich","Lukhnev"],"dos":1},"L008":{"s":"М","n":["Георгий","Алексеевич","Фёдоров"],"y":"","ne":["Georgy","Alexeyevich","Fyodorov"],"guess":1,"dos":1},"L009":{"s":"Ж","n":["Антонина","Леонидовна","Лухнёва"],"y":"1900–1997","m":"Данилова","ne":["Antonina","Leonidovna","Lukhneva"],"me":"Danilova","dos":1,"img":"photos/o/KD0881.jpg"},"L010":{"s":"Ж","n":["Тамара","Николаевна","Лухнёва"],"y":"1917–1989","ne":["Tamara","Nikolayevna","Lukhneva"],"dos":1},"L011":{"s":"Ж","n":["Анна","Фёдоровна","Лухнёва"],"y":"","ne":["Anna","Fyodorovna","Lukhneva"],"dos":1},"L012":{"s":"Ж","n":["Парасковья","Ивановна","Лухнёва"],"y":"","m":"Истомина","ne":["Paraskovya","Ivanovna","Lukhneva"],"me":"Istomina","guess":1,"dos":1,"img":"photos/o/KD0040.jpg"},"L013":{"s":"М","n":["Николай","Николаевич","Лухнёв"],"y":"1933–2024","ne":["Nikolay","Nikolayevich","Lukhnev"],"dos":1,"img":"photos/o/KD0044.jpg"},"L014":{"s":"М","n":["Павел","Николаевич","Лухнёв"],"y":"1935–1935","ne":["Pavel","Nikolayevich","Lukhnev"],"dos":1},"L015":{"s":"М","n":["Александр","Николаевич","Лухнёв"],"y":"1938–2022","ne":["Aleksandr","Nikolayevich","Lukhnev"],"dos":1,"img":"photos/o/KD0182.jpg"},"L016":{"s":"Ж","n":["Валентина","Игнатьевна","Иванова"],"y":"1937–2006","m":"Первашова","ne":["Valentina","Ignatyevna","Ivanova"],"me":"Pervashova","guess":1,"dos":1},"L017":{"s":"Ж","n":["Лидия","Сергеевна","Лухнёва"],"y":"1937–2008","m":"Трубникова","ne":["Lidia","Sergeyevna","Lukhneva"],"me":"Trubnikova","dos":1,"img":"photos/o/KD0793.jpg"},"L018":{"s":"Ж","n":["Лилия","Поливектовна","Лухнёва"],"y":"1938","m":"Сарафанова","ne":["Lilia","Polivektovna","Lukhneva"],"me":"Sarafanova","dos":1,"img":"photos/o/KD1084.jpg"},"L019":{"s":"Ж","n":["Татьяна","Николаевна","Колпакова"],"y":"1957","m":"Лухнёва","ne":["Tatiana","Nikolayevna","Kolpakova"],"me":"Lukhneva","dos":1,"img":"photos/o/KD0531.jpg"},"L020":{"s":"Ж","n":["Нина","Николаевна","Мелихова"],"y":"1959","m":"Лухнёва","ne":["Nina","Nikolayevna","Melikhova"],"me":"Lukhneva","dos":1},"L021":{"s":"Ж","n":["Юлия","Николаевна","Лухнёва"],"y":"1965","ne":["Yulia","Nikolayevna","Lukhneva"],"dos":1,"img":"photos/o/KD1548.jpg"},"L022":{"s":"М","n":["Виктор","Евгеньевич","Колпаков"],"y":"1950–2025","ne":["Viktor","Yevgenyevich","Kolpakov"],"guess":1,"dos":1},"L023":{"s":"М","n":["Николай","Николаевич","Мелихов"],"y":"1958","ne":["Nikolay","Nikolayevich","Melikhov"],"guess":1,"dos":1},"L024":{"s":"Ж","n":["Анна","Викторовна","Колпакова"],"y":"1978","ne":["Anna","Viktorovna","Kolpakova"],"img":"photos/o/KD0540.jpg"},"L025":{"s":"М","n":["Павел","Николаевич","Мелихов"],"y":"1980","ne":["Pavel","Nikolayevich","Melikhov"],"img":"photos/o/KD0546.jpg"},"L026":{"s":"М","n":["Александр","Николаевич","Мелихов"],"y":"1990","ne":["Aleksandr","Nikolayevich","Melikhov"]},"L027":{"s":"М","n":["Савва","Николаевич","Лухнёв"],"y":"1995","ne":["Savva","Nikolayevich","Lukhnev"],"dos":1},"L028":{"s":"М","n":["Алексей","Валерьевич","Лошманов"],"y":"1976","ne":["Alexey","Valeryevich","Loshmanov"],"guess":1},"L029":{"s":"Ж","n":["Софья","Алексеевна","Лошманова"],"y":"2004","ne":["Sofya","Alexeyevna","Loshmanova"]},"L030":{"s":"Ж","n":["Светлана","Александровна","Грищенко"],"y":"1963","m":"Лухнёва","ne":["Svetlana","Alexandrovna","Grishchenko"],"me":"Lukhneva","img":"photos/o/KD1095.jpg"},"L031":{"s":"М","n":["Евгений","Александрович","Лухнёв"],"y":"1975","ne":["Yevgeny","Alexandrovich","Lukhnev"],"img":"photos/o/KD1101.jpg"},"L032":{"s":"М","n":["Алексей","Николаевич","Грищенко"],"y":"1961","ne":["Alexey","Nikolayevich","Grishchenko"],"guess":1},"L033":{"s":"М","n":["Дмитрий","Алексеевич","Грищенко"],"y":"1985","ne":["Dmitry","Alexeyevich","Grishchenko"]},"L034":{"s":"Ж","n":["Юлия","Алексеевна","Шунькова"],"y":"1986","m":"Грищенко","ne":["Yulia","Alexeyevna","Shunkova"],"me":"Grishchenko","img":"photos/o/KD1112.jpg"},"L035":{"s":"Ж","n":["Вика","Грищенко"],"y":"","ne":["Vika","Grishchenko"]},"L036":{"s":"М","n":["Владимир","Алексеевич","Лухнёв"],"y":"1937–1998","ne":["Vladimir","Alexeyevich","Lukhnev"]},"L037":{"s":"Ж","n":["Татьяна","Алексеевна","Загребельная"],"y":"1941","m":"Лухнёва","ne":["Tatiana","Alexeyevna","Zagrebelnaya"],"me":"Lukhneva","dos":1},"L038":{"s":"Ж","n":["Валентина","Егоровна","Лухнёва"],"y":"","ne":["Valentina","Yegorovna","Lukhneva"],"dos":1},"L039":{"s":"М","n":["Алексей","Владимирович","Лухнёв"],"y":"","ne":["Alexey","Vladimirovich","Lukhnev"],"dos":1},"L040":{"s":"Ж","n":["Наталья","Владимировна","Лухнёва"],"y":"","ne":["Natalia","Vladimirovna","Lukhneva"]},"L041":{"s":"Ж","n":["Марина","Лухнёва"],"y":"","ne":["Marina","Lukhneva"],"dos":1},"L042":{"s":"Ж","n":["Алёна","Алексеевна","Лухнёва"],"y":"1997","ne":["Alyona","Alexeyevna","Lukhneva"]},"L043":{"s":"Ж","n":["Диана"],"y":"1996","ne":["Diana"]},"L044":{"s":"Ж","n":["Дарья"],"y":"","ne":["Darya"],"dos":1},"L045":{"s":"Ж","n":["Оксана"],"y":"1986","ne":["Oksana"]},"L046":{"s":"М","n":["Владимир","Загребельный"],"y":"1940–1995","ne":["Vladimir","Zagrebelny"],"dos":1},"L047":{"s":"Ж","n":["Вероника","Владимировна","Строганова"],"y":"1971","m":"Загребельная","ne":["Veronika","Vladimirovna","Stroganova"],"me":"Zagrebelnaya"},"L048":{"s":"Ж","n":["Лариса","Владимировна","Костина"],"y":"1975","m":"Загребельная","ne":["Larisa","Vladimirovna","Kostina"],"me":"Zagrebelnaya"},"L049":{"s":"М","n":["Николай","Строганов"],"y":"","ne":["Nikolay","Stroganov"]},"L050":{"s":"Ж","n":["Елизавета","Николаевна","Строганова"],"y":"2001","ne":["Yelizaveta","Nikolayevna","Stroganova"]},"L051":{"s":"Ж","n":["София","Николаевна","Строганова"],"y":"2005","ne":["Sofia","Nikolayevna","Stroganova"]},"L052":{"s":"М","n":["Алексей","Леонидович","Костин"],"y":"","ne":["Alexey","Leonidovich","Kostin"],"guess":1},"L053":{"s":"Ж","n":["Юлия","Алексеевна","Костина"],"y":"1995","ne":["Yulia","Alexeyevna","Kostina"]},"L055":{"s":"Ж","n":["Валентина","Владимировна","Подгорная"],"y":"1924","m":"Лухнёва","ne":["Valentina","Vladimirovna","Podgornaya"],"me":"Lukhneva","dos":1},"L056":{"s":"Ж","n":["Зоя","Владимировна","Лухнёва"],"y":"1926–2015","ne":["Zoya","Vladimirovna","Lukhneva"],"dos":1},"L057":{"s":"М","n":["Валентин","Владимирович","Лухнёв"],"y":"1929–1955","ne":["Valentin","Vladimirovich","Lukhnev"],"dos":1},"L058":{"s":"М","n":["Пётр","Александрович","Подгорный"],"y":"1918–2001","ne":["Pyotr","Alexandrovich","Podgorny"],"guess":1,"dos":1},"L059":{"s":"М","n":["Евгений","Петрович","Подгорный"],"y":"","ne":["Yevgeny","Petrovich","Podgorny"],"dos":1},"L060":{"s":"Ж","n":["Нина","Петровна","Подгорнова"],"y":"","ne":["Nina","Petrovna","Podgornova"],"dos":1},"L061":{"s":"М","n":["Валерий","Петрович","Подгорный"],"y":"","ne":["Valery","Petrovich","Podgorny"],"dos":1},"L062":{"s":"Ж","n":["Татьяна"],"y":"","ne":["Tatiana"],"dos":1},"L063":{"s":"Ж","n":["Наталья","Владимировна","Иванова"],"y":"1972–1974","ne":["Natalia","Vladimirovna","Ivanova"]},"L065":{"s":"М","n":["Михаил","Юрьевич","Миловидов"],"y":"","ne":["Mikhail","Yuryevich","Milovidov"],"guess":1,"dos":1},"L066":{"s":"Ж","n":["Наталья","Юрьевна","Миловидова"],"y":"","ne":["Natalia","Yuryevna","Milovidova"],"guess":1,"dos":1},"L067":{"s":"Ж","n":["Валентина","Павловна","Иванова"],"y":"1924–1999","m":"Лухнёва","ne":["Valentina","Pavlovna","Ivanova"],"me":"Lukhneva","dos":1},"L068":{"s":"М","n":["Иван","Маркович","Иванов"],"y":"1917","ne":["Ivan","Markovich","Ivanov"],"guess":1,"dos":1},"L069":{"s":"Ж","n":["Галина","Ивановна","Семенова"],"y":"1948","m":"Иванова","ne":["Galina","Ivanovna","Semenova"],"me":"Ivanova","dos":1},"L070":{"s":"М","n":["Виталий","Иванович","Иванов"],"y":"1951","ne":["Vitaly","Ivanovich","Ivanov"],"dos":1},"L071":{"s":"М","n":["Павел","Иванович","Иванов"],"y":"1953","ne":["Pavel","Ivanovich","Ivanov"],"dos":1},"L072":{"s":"М","n":["Михаил","Матвеевич","Семенов"],"y":"","ne":["Mikhail","Matveyevich","Semenov"],"guess":1,"dos":1},"L073":{"s":"Ж","n":["Галина","Ивановна","Иванова"],"y":"1961","ne":["Galina","Ivanovna","Ivanova"]},"L074":{"s":"Ж","n":["Анна","Витальевна","Иванова"],"y":"1986","ne":["Anna","Vitalyevna","Ivanova"]},"L075":{"s":"Ж","n":["Надежда","Михайловна","Иванова"],"y":"1955","m":"Петрова","ne":["Nadezhda","Mikhailovna","Ivanova"],"me":"Petrova","dos":1},"L076":{"s":"Ж","n":["Елена","Павловна","Постовалова"],"y":"1975","m":"Иванова","ne":["Elena","Pavlovna","Postovalova"],"me":"Ivanova"},"L077":{"s":"Ж","n":["Наталья","Павловна","Белая"],"y":"1982","m":"Иванова","ne":["Natalia","Pavlovna","Belaya"],"me":"Ivanova"},"L079":{"s":"М","n":["Сергей","Владимирович","Горбушин"],"y":"1969","ne":["Sergey","Vladimirovich","Gorbushin"],"guess":1},"L080":{"s":"М","n":["Виталий","Сергеевич","Горбушин"],"y":"2002","ne":["Vitaly","Sergeyevich","Gorbushin"]},"L081":{"s":"М","n":["Александр","Владимирович","Белый"],"y":"1974","ne":["Aleksandr","Vladimirovich","Bely"],"guess":1},"L082":{"s":"М","n":["Андрей","Александрович","Белый"],"y":"2005","ne":["Andrey","Alexandrovich","Bely"]},"L087":{"s":"Ж","n":["Елена","Николаевна","Лухнёва"],"y":"1924","ne":["Elena","Nikolayevna","Lukhneva"],"dos":1},"L088":{"s":"М","n":["Владимир"],"y":"","ne":["Vladimir"],"dos":1},"L089":{"s":"М","n":["Алексей","Саввич","Лухнёв"],"y":"2014","ne":["Alexey","Savvich","Lukhnev"],"dos":1},"L090":{"s":"М","n":["Марк","Саввич","Лухнёв"],"y":"2019","ne":["Mark","Savvich","Lukhnev"],"dos":1},"L091":{"s":"М","n":["Ефим","Лухнёв"],"y":"","ne":["Yefim","Lukhnev"],"dos":1},"L105":{"s":"М","n":["Юрий","Миловидов"],"y":"","ne":["Yury","Milovidov"],"dos":1},"L106":{"s":"М","n":["Иван","Ефимович","Лухнёв"],"y":"","ne":["Ivan","Yefimovich","Lukhnev"],"guess":1,"dos":1},"LA001":{"s":"М","n":["Симан","Лухнёв"],"y":"","ne":["Siman","Lukhnev"],"dos":1},"LA002":{"s":"М","n":["Иван","Симанович","Лухнёв"],"y":"1705–1780","ne":["Ivan","Simanovich","Lukhnev"],"guess":1,"dos":1},"LA003":{"s":"М","n":["Иван","Иванович","Лухнёв"],"y":"1729","ne":["Ivan","Ivanovich","Lukhnev"],"dos":1},"LA004":{"s":"М","n":["Ларион","Иванович","Лухнёв"],"y":"1731","ne":["Larion","Ivanovich","Lukhnev"],"dos":1},"LA005":{"s":"М","n":["Иван","Иванович","Лухнёв"],"y":"1742–1816","ne":["Ivan","Ivanovich","Lukhnev"],"dos":1},"LA009":{"s":"М","n":["Леонтий","Иванович","Лухнёв"],"y":"1766","ne":["Leonty","Ivanovich","Lukhnev"],"dos":1},"LA010":{"s":"М","n":["Пётр","Иванович","Лухнёв"],"y":"1772–1811","ne":["Pyotr","Ivanovich","Lukhnev"],"dos":1},"LA011":{"s":"М","n":["Савва","Леонтьевич","Лухнёв"],"y":"1789","ne":["Savva","Leontyevich","Lukhnev"],"dos":1},"LA012":{"s":"М","n":["Макар","Леонтьевич","Лухнёв"],"y":"1795","ne":["Makar","Leontyevich","Lukhnev"],"dos":1},"LA013":{"s":"М","n":["Тимофей","Леонтьевич","Лухнёв"],"y":"1796","ne":["Timofey","Leontyevich","Lukhnev"],"dos":1},"LA014":{"s":"М","n":["Евтихий","Леонтьевич","Лухнёв"],"y":"1804","ne":["Yevtikhy","Leontyevich","Lukhnev"],"dos":1},"LA015":{"s":"М","n":["Иван","Саввич","Лухнёв"],"y":"1820","ne":["Ivan","Savvich","Lukhnev"],"dos":1},"LA016":{"s":"М","n":["Фёдор","Саввич","Лухнёв"],"y":"1830","ne":["Fyodor","Savvich","Lukhnev"],"dos":1},"LA017":{"s":"М","n":["Николай","Саввич","Лухнёв"],"y":"1832","ne":["Nikolay","Savvich","Lukhnev"],"dos":1},"LA018":{"s":"Ж","n":["Феодосия","Саввична","Лухнёва"],"y":"1825","ne":["Feodosia","Savvichna","Lukhneva"],"dos":1},"LA019":{"s":"Ж","n":["Евфимия","Саввична","Лухнёва"],"y":"1828","ne":["Yevfimia","Savvichna","Lukhneva"],"dos":1},"LA020":{"s":"Ж","n":["Ксения","Лухнёва"],"y":"1805","ne":["Ksenia","Lukhneva"],"dos":1},"LA021":{"s":"Ж","n":["Параскева","Лухнёва"],"y":"1804","ne":["Paraskeva","Lukhneva"],"dos":1},"LA022":{"s":"Ж","n":["Евдокия","Тимофеевна","Лухнёва"],"y":"1821","ne":["Yevdokia","Timofeevna","Lukhneva"],"dos":1},"LA023":{"s":"Ж","n":["Пелагия","Тимофеевна","Лухнёва"],"y":"1824","ne":["Pelagia","Timofeevna","Lukhneva"],"dos":1},"LA024":{"s":"Ж","n":["Дария","Лухнёва"],"y":"1807","ne":["Daria","Lukhneva"],"dos":1},"LA025":{"s":"Ж","n":["Евфимия","Евтихиевна","Лухнёва"],"y":"1828","ne":["Yevfimia","Yevtikhievna","Lukhneva"],"dos":1},"LA026":{"s":"М","n":["Артемий","Иванович","Лухнёв"],"y":"1748","ne":["Artemy","Ivanovich","Lukhnev"],"dos":1},"LA027":{"s":"Ж","n":["Анна","Лухнёва"],"y":"","ne":["Anna","Lukhneva"],"dos":1},"LA028":{"s":"Ж","n":["Акилина","Лухнёва"],"y":"","ne":["Akilina","Lukhneva"],"dos":1},"LA029":{"s":"М","n":["Максим","Артемьевич","Лухнёв"],"y":"1777–1829","ne":["Maksim","Artemyevich","Lukhnev"],"guess":1,"dos":1},"LA030":{"s":"Ж","n":["Марфа","Лухнёва"],"y":"1778","ne":["Marfa","Lukhneva"],"dos":1},"LA033":{"s":"Ж","n":["Евдокия","Ивоиловна","Лухнёва"],"y":"1729","ne":["Yevdokia","Ivoilovna","Lukhneva"],"dos":1},"LA034":{"s":"Ж","n":["Дария","Лукинична","Лухнёва"],"y":"1737","ne":["Daria","Lukinichna","Lukhneva"],"dos":1},"LA035":{"s":"Ж","n":["Мелания","Ивановна","Лухнёва"],"y":"1758","ne":["Melania","Ivanovna","Lukhneva"],"dos":1},"LA036":{"s":"Ж","n":["Евдокия","Ивановна","Лухнёва"],"y":"1760","ne":["Yevdokia","Ivanovna","Lukhneva"],"dos":1},"LA037":{"s":"Ж","n":["Степанида","Ивановна","Лухнёва"],"y":"1761","ne":["Stepanida","Ivanovna","Lukhneva"],"dos":1},"LU039":{"s":"М","n":["Гаврила","Лухнёв"],"y":"","ne":["Gavrila","Lukhnev"],"dos":1},"LU040":{"s":"М","n":["Никита","Гаврилович","Лухнёв"],"y":"1686","ne":["Nikita","Gavrilovich","Lukhnev"],"dos":1},"LU041":{"s":"М","n":["Иван","Гаврилович","Лухнёв"],"y":"1698","ne":["Ivan","Gavrilovich","Lukhnev"],"dos":1},"LU042":{"s":"М","n":["Илья","Никитич","Лухнёв"],"y":"1716","ne":["Ilya","Nikitich","Lukhnev"],"dos":1},"LU043":{"s":"М","n":["Савин","Никитич","Лухнёв"],"y":"1730","ne":["Savin","Nikitich","Lukhnev"],"dos":1},"LU044":{"s":"Ж","n":["Марина","Ивановна","Лухнёва"],"y":"1712","ne":["Marina","Ivanovna","Lukhneva"],"dos":1},"LU045":{"s":"Ж","n":["Ефимия","Ивановна","Лухнёва"],"y":"1730","ne":["Yefimiya","Ivanovna","Lukhneva"],"dos":1},"LU046":{"s":"М","n":["Алексей","Ильич","Лухнёв"],"y":"1741","ne":["Alexey","Ilyich","Lukhnev"],"dos":1},"LU047":{"s":"М","n":["Павел","Ильич","Лухнёв"],"y":"1751","ne":["Pavel","Ilyich","Lukhnev"],"dos":1},"LU048":{"s":"Ж","n":["Агния","Ильинична","Лухнёва"],"y":"1746","ne":["Agniya","Ilyinichna","Lukhneva"],"dos":1},"LU049":{"s":"М","n":["Матфей","Савинович","Лухнёв"],"y":"1756","ne":["Matfei","Savinovich","Lukhnev"],"dos":1},"LU050":{"s":"М","n":["Михаил","Савинович","Лухнёв"],"y":"1758","ne":["Mikhail","Savinovich","Lukhnev"],"dos":1},"LU051":{"s":"М","n":["Андрей","Савинович","Лухнёв"],"y":"1760","ne":["Andrey","Savinovich","Lukhnev"],"dos":1},"LU052":{"s":"М","n":["Фёдор","Иванович","Лухнёв"],"y":"1726","ne":["Fyodor","Ivanovich","Lukhnev"],"dos":1},"LU053":{"s":"М","n":["Пётр","Иванович","Лухнёв"],"y":"1730","ne":["Pyotr","Ivanovich","Lukhnev"],"dos":1},"LU054":{"s":"М","n":["Пётр","Иванович","Лухнёв"],"y":"1737","ne":["Pyotr","Ivanovich","Lukhnev"],"dos":1},"LU055":{"s":"М","n":["Гаврило","Иванович","Лухнёв"],"y":"1740","ne":["Gavrilo","Ivanovich","Lukhnev"],"dos":1},"LU056":{"s":"Ж","n":["Мария","Ивановна","Лухнёва"],"y":"1742","ne":["Maria","Ivanovna","Lukhneva"],"dos":1},"LU057":{"s":"Ж","n":["Наталья","Яковлевна","Лухнёва"],"y":"1729","ne":["Natalia","Yakovlevna","Lukhneva"],"dos":1},"LU058":{"s":"Ж","n":["Палагея","Никитична","Лухнёва"],"y":"1740","ne":["Palageya","Nikitichna","Lukhneva"],"dos":1},"LU059":{"s":"Ж","n":["Маланья","Лухнёва"],"y":"","ne":["Malanya","Lukhneva"],"dos":1},"ME001":{"s":"М","n":["Евсей","Арефьевич","Мехнин"],"y":"1896–1937","ne":["Yevsey","Arefyevich","Mekhnin"],"guess":1,"dos":1},"ME002":{"s":"М","n":["Прокопий","Арефьевич","Мехнин"],"y":"1900","ne":["Prokopy","Arefyevich","Mekhnin"],"guess":1,"dos":1},"ME003":{"s":"М","n":["Арефий","Мехнин"],"y":"","ne":["Arefy","Mekhnin"],"dos":1},"ME005":{"s":"М","n":["Филипп","Арефьевич","Мехнин"],"y":"1924","ne":["Filipp","Arefyevich","Mekhnin"],"guess":1,"dos":1},"ME006":{"s":"М","n":["Василий","Евсеевич","Мехнин"],"y":"1923","ne":["Vasily","Yevseyevich","Mekhnin"],"guess":1,"dos":1},"NW001":{"s":"М","n":["Grzegorz","Zdzisław","Nowak"],"y":"1924–2006","ne":["Grzegorz","Zdzisław","Nowak"],"dos":1},"R001":{"s":"М","n":["Владимир","Германович","Ризен"],"y":"","ne":["Vladimir","Germanovich","Rizen"],"guess":1,"dos":1},"R002":{"s":"Ж","n":["Виктория","Владимировна","Неклюдова"],"y":"1928","m":"Ризен","ne":["Viktoria","Vladimirovna","Neklyudova"],"me":"Rizen","dos":1},"R003":{"s":"М","n":["Леонид","Владимирович","Ризен"],"y":"1932","ne":["Leonid","Vladimirovich","Rizen"]},"R004":{"s":"М","n":["Владимир","Владимирович","Ризен"],"y":"1938","ne":["Vladimir","Vladimirovich","Rizen"],"dos":1},"SH001":{"s":"М","n":["Юрий","Шуньков"],"y":"","ne":["Yury","Shunkov"]},"TI001":{"s":"М","n":["Николай","Титов"],"y":"","ne":["Nikolay","Titov"],"dos":1},"TI002":{"s":"Ж","n":["Прасковья","Калачёва"],"y":"","m":"Титова","ne":["Praskovya","Kalacheva"],"me":"Titova","guess":1,"dos":1},"TI003":{"s":"Ж","n":["Анна","Душевина"],"y":"","m":"Титова","ne":["Anna","Dushevina"],"me":"Titova","guess":1,"dos":1},"TI004":{"s":"Ж","n":["Васса","Титова"],"y":"","ne":["Vassa","Titova"],"guess":1,"dos":1,"img":"photos/o/KD1550.jpg"},"TI005":{"s":"Ж","n":["Зоя","Титова"],"y":"","ne":["Zoya","Titova"],"guess":1,"dos":1},"TI006":{"s":"М","n":["Александр","Титов"],"y":"","ne":["Aleksandr","Titov"],"guess":1,"dos":1},"TR001":{"s":"М","n":["Сергей","Захарович","Трубников"],"y":"","ne":["Sergey","Zakharovich","Trubnikov"],"dos":1},"TR002":{"s":"Ж","n":["Екатерина","Николаевна","Трубникова"],"y":"1909–1993","m":"Титова","ne":["Ekaterina","Nikolayevna","Trubnikova"],"me":"Titova","guess":1,"dos":1},"ZG001":{"s":"М","n":["Фарит","Сафуанович","Загртдинов"],"y":"1949","ne":["Farit","Safuanovich","Zagrtdinov"],"dos":1},"ZG002":{"s":"Ж","n":["Галия","Ахметшарифовна","Загртдинова"],"y":"1951","ne":["Galia","Akhmetsharifovna","Zagrtdinova"],"dos":1},"ZG003":{"s":"Ж","n":["Регина","Фаритовна","Загртдинова"],"y":"1980","ne":["Regina","Faritovna","Zagrtdinova"]}};
+const WALLS=[{"id":"L091","tree":{"p":"L091","u":[{"s":null,"k":[{"p":"L001","u":[{"s":"L002","k":[{"p":"L003","u":[{"s":"DR001","k":[{"p":"DR002","u":[{"s":"DR003","k":[{"p":"DR004","u":[{"s":"DR006","k":[{"p":"DR007","u":[{"s":null,"k":[{"p":"DR008","u":[]}]}]}]}]},{"p":"DR005","u":[{"s":"DR009","k":[]}]}]}]}]},{"s":"L008","k":[]}]},{"p":"L004","u":[{"s":"L009","k":[{"p":"L013","u":[{"s":"L016","k":[{"p":"L019","u":[{"s":"L022","k":[{"p":"L024","u":[{"s":"L028","k":[{"p":"L029","u":[]}]}]}]}]},{"p":"L020","u":[{"s":"L023","k":[{"p":"L025","u":[]},{"p":"L026","u":[]}]}]}]},{"s":"L017","k":[{"p":"L021","u":[{"s":null,"k":[{"p":"L027","u":[{"s":"AG002","k":[{"p":"L089","u":[]},{"p":"L090","u":[]}]},{"s":"KH002","k":[]}]}]}]}]}]},{"p":"L014","u":[]},{"p":"L015","u":[{"s":"L018","k":[{"p":"L030","u":[{"s":"L032","k":[{"p":"L033","u":[{"s":"L035","k":[]}]},{"p":"L034","u":[{"s":"SH001","k":[]}]}]}]},{"p":"L031","u":[]}]}]}]},{"s":null,"k":[{"p":"L087","u":[]}]}]},{"p":"L007","u":[{"s":"L012","k":[{"p":"L055","u":[{"s":"L058","k":[{"p":"L059","u":[]},{"p":"L060","u":[{"s":"L105","k":[{"p":"L065","u":[]},{"p":"L066","u":[]}]}]},{"p":"L061","u":[]}]}]},{"p":"L056","u":[]},{"p":"L057","u":[{"s":"L062","k":[]}]}]}]},{"p":"L005","u":[{"s":"L010","k":[{"p":"L036","u":[{"s":"L038","k":[{"p":"L039","u":[{"s":"L041","k":[{"p":"L042","u":[]}]}]},{"p":"L040","u":[{"s":null,"k":[{"p":"L045","u":[]},{"p":"L043","u":[]},{"p":"L044","u":[]}]}]}]}]},{"p":"L037","u":[{"s":"L046","k":[{"p":"L047","u":[{"s":"L049","k":[{"p":"L050","u":[]},{"p":"L051","u":[]}]}]},{"p":"L048","u":[{"s":"L052","k":[{"p":"L053","u":[]}]}]}]}]}]}]},{"p":"L006","u":[{"s":"L011","k":[{"p":"L067","u":[{"s":"L068","k":[{"p":"L069","u":[{"s":"L088","k":[{"p":"L063","u":[]}]},{"s":"L072","k":[]}]},{"p":"L070","u":[{"s":"L073","k":[{"p":"L074","u":[]}]}]},{"p":"L071","u":[{"s":"L075","k":[{"p":"L076","u":[{"s":"L079","k":[{"p":"L080","u":[]}]}]},{"p":"L077","u":[{"s":"L081","k":[{"p":"L082","u":[]}]}]}]}]}]}]}]}]}]}]},{"p":"L106","u":[]}]}]},"count":98,"t":"Лухнёвы","te":"The Lukhnevs"},{"id":"LA001","tree":{"p":"LA001","u":[{"s":null,"k":[{"p":"LA002","u":[{"s":null,"k":[{"p":"LA003","u":[{"s":"LA033","k":[{"p":"LA026","u":[{"s":"LA027","k":[]},{"s":"LA028","k":[]},{"s":null,"k":[{"p":"LA029","u":[{"s":"LA030","k":[]}]}]}]},{"p":"LA035","u":[]},{"p":"LA036","u":[]}]}]},{"p":"LA004","u":[]},{"p":"LA005","u":[{"s":"LA034","k":[{"p":"LA037","u":[]},{"p":"LA009","u":[{"s":null,"k":[{"p":"LA011","u":[{"s":"LA020","k":[{"p":"LA019","u":[]},{"p":"LA016","u":[]},{"p":"LA017","u":[]}]},{"s":null,"k":[{"p":"LA015","u":[]},{"p":"LA018","u":[]}]}]},{"p":"LA012","u":[]},{"p":"LA013","u":[{"s":"LA021","k":[{"p":"LA022","u":[]},{"p":"LA023","u":[]}]}]},{"p":"LA014","u":[{"s":"LA024","k":[{"p":"LA025","u":[]}]}]}]}]},{"p":"LA010","u":[]}]}]}]}]}]}]},"count":32,"t":"Лухнёвы Афанасьевские","te":"Lukhnevs of Afanasyevskaya","loose":1},{"id":"LU039","tree":{"p":"LU039","u":[{"s":null,"k":[{"p":"LU040","u":[{"s":null,"k":[{"p":"LU042","u":[{"s":"LU044","k":[{"p":"LU046","u":[]},{"p":"LU048","u":[]},{"p":"LU047","u":[]}]}]},{"p":"LU043","u":[{"s":"LU045","k":[{"p":"LU049","u":[]},{"p":"LU050","u":[]},{"p":"LU051","u":[]}]}]}]}]},{"p":"LU041","u":[{"s":null,"k":[{"p":"LU052","u":[{"s":"LU057","k":[]}]},{"p":"LU053","u":[{"s":"LU058","k":[]}]},{"p":"LU054","u":[]},{"p":"LU055","u":[{"s":"LU059","k":[]}]},{"p":"LU056","u":[]}]}]}]}]},"count":21,"t":"Лухнёвы Кургоминские","te":"Lukhnevs of Kurgomin","loose":1},{"id":"D001","tree":{"p":"D001","u":[{"s":null,"k":[{"p":"D002","u":[{"s":"D006","k":[{"p":"D007","u":[{"s":"D012","k":[]}]},{"p":"D008","u":[{"s":"BW001","k":[{"p":"D014","u":[]}]},{"s":"D013","k":[{"p":"D015","u":[{"s":"D016","k":[{"p":"D017","u":[{"s":null,"k":[{"p":"D020","u":[]}]}]},{"p":"D018","u":[{"s":"D019","k":[]}]}]}]}]}]},{"p":"L009","u":[{"s":"L004","k":[{"p":"L013","u":[{"s":"L016","k":[{"p":"L019","u":[{"s":"L022","k":[{"p":"L024","u":[{"s":"L028","k":[{"p":"L029","u":[]}]}]}]}]},{"p":"L020","u":[{"s":"L023","k":[{"p":"L025","u":[]},{"p":"L026","u":[]}]}]}]},{"s":"L017","k":[{"p":"L021","u":[{"s":null,"k":[{"p":"L027","u":[{"s":"AG002","k":[{"p":"L089","u":[]},{"p":"L090","u":[]}]},{"s":"KH002","k":[]}]}]}]}]}]},{"p":"L014","u":[]},{"p":"L015","u":[{"s":"L018","k":[{"p":"L030","u":[{"s":"L032","k":[{"p":"L033","u":[{"s":"L035","k":[]}]},{"p":"L034","u":[{"s":"SH001","k":[]}]}]}]},{"p":"L031","u":[]}]}]}]}]},{"p":"D009","u":[]},{"p":"D010","u":[{"s":"R001","k":[{"p":"R002","u":[]},{"p":"R003","u":[]},{"p":"R004","u":[]}]}]},{"p":"D011","u":[]}]}]},{"p":"D003","u":[]},{"p":"D004","u":[]},{"p":"D005","u":[]}]}]},"count":55,"t":"Даниловы","te":"The Danilovs"},{"id":"BW053","tree":{"p":"BW053","u":[{"s":"BW054","k":[{"p":"BW039","u":[{"s":"BW040","k":[{"p":"BW048","u":[]},{"p":"BW043","u":[]},{"p":"BW044","u":[]},{"p":"BW058","u":[]},{"p":"BW045","u":[]},{"p":"BW049","u":[]},{"p":"BW046","u":[]},{"p":"BW005","u":[{"s":"BW041","k":[{"p":"BW042","u":[]},{"p":"BW047","u":[]}]},{"s":"BW004","k":[{"p":"BW036","u":[]},{"p":"BW007","u":[{"s":"BW006","k":[{"p":"BW013","u":[]},{"p":"BW009","u":[]},{"p":"BW010","u":[]},{"p":"BW011","u":[]},{"p":"BW012","u":[]},{"p":"BW032","u":[]},{"p":"BW001","u":[{"s":"D008","k":[{"p":"D014","u":[]}]},{"s":"NW001","k":[]}]},{"p":"BW034","u":[]},{"p":"BW035","u":[]}]}]}]}]}]},{"s":"BW057","k":[]}]},{"p":"BW062","u":[]},{"p":"BW063","u":[]},{"p":"BW065","u":[]},{"p":"BW066","u":[]},{"p":"BW067","u":[]}]}]},"count":37,"t":"Новаки и Баволик","te":"Nowak and Bawolik"},{"id":"BW020","tree":{"p":"BW020","u":[{"s":"BW021","k":[{"p":"BW018","u":[{"s":"BW019","k":[{"p":"BW029","u":[]},{"p":"BW030","u":[]},{"p":"BW031","u":[]},{"p":"BW028","u":[]},{"p":"BW002","u":[{"s":"BW026","k":[{"p":"BW027","u":[]}]},{"s":"BW003","k":[{"p":"BW006","u":[{"s":"BW007","k":[{"p":"BW013","u":[]},{"p":"BW009","u":[]},{"p":"BW010","u":[]},{"p":"BW011","u":[]},{"p":"BW012","u":[]},{"p":"BW032","u":[]},{"p":"BW001","u":[{"s":"D008","k":[{"p":"D014","u":[]}]},{"s":"NW001","k":[]}]},{"p":"BW034","u":[]},{"p":"BW035","u":[]}]}]},{"p":"BW014","u":[]},{"p":"BW008","u":[{"s":"BW016","k":[{"p":"BW033","u":[]},{"p":"BW017","u":[]}]}]},{"p":"BW015","u":[]}]}]}]}]},{"p":"BW050","u":[]}]}]},"count":33,"t":"Новаки и Баволик","te":"Nowak and Bawolik"},{"id":"TI001","tree":{"p":"TI001","u":[{"s":null,"k":[{"p":"TR002","u":[{"s":"TR001","k":[{"p":"L017","u":[{"s":"L013","k":[{"p":"L021","u":[{"s":null,"k":[{"p":"L027","u":[{"s":"AG002","k":[{"p":"L089","u":[]},{"p":"L090","u":[]}]},{"s":"KH002","k":[]}]}]}]}]}]}]}]},{"p":"TI002","u":[]},{"p":"TI003","u":[]},{"p":"TI004","u":[]},{"p":"TI005","u":[]},{"p":"TI006","u":[]}]}]},"count":16,"t":"Титовы","te":"The Titovs"},{"id":"H003","tree":{"p":"H003","u":[{"s":"H006","k":[{"p":"H004","u":[{"s":"H007","k":[{"p":"H008","u":[]}]}]},{"p":"H001","u":[{"s":"H002","k":[{"p":"H005","u":[]},{"p":"D013","u":[{"s":"D008","k":[{"p":"D015","u":[{"s":"D016","k":[{"p":"D017","u":[{"s":null,"k":[{"p":"D020","u":[]}]}]},{"p":"D018","u":[{"s":"D019","k":[]}]}]}]}]}]}]}]}]}]},"count":16,"t":"Henry","te":"Henry"},{"id":"IS020","tree":{"p":"IS020","u":[{"s":null,"k":[{"p":"IS021","u":[{"s":null,"k":[{"p":"IS022","u":[]},{"p":"IS023","u":[{"s":"IS024","k":[{"p":"IS025","u":[{"s":null,"k":[{"p":"IS027","u":[]},{"p":"IS028","u":[{"s":null,"k":[{"p":"IS030","u":[]}]}]},{"p":"IS029","u":[]}]}]},{"p":"IS026","u":[]}]}]}]}]}]}]},"count":11,"t":"Истомины Кондратовские","te":"Istomins of Kondratovskaya","loose":1},{"id":"AH003","tree":{"p":"AH003","u":[{"s":null,"k":[{"p":"AH001","u":[{"s":"AH002","k":[{"p":"AY004","u":[{"s":"AY003","k":[{"p":"ZG002","u":[{"s":"ZG001","k":[{"p":"KH001","u":[{"s":"KH008","k":[{"p":"KH002","u":[{"s":"L027","k":[]}]}]},{"s":"KH009","k":[{"p":"KH003","u":[]}]}]},{"p":"ZG003","u":[]}]}]}]}]}]}]}]}]},"count":14,"t":"Ахмадуллины","te":"The Akhmadullins"},{"id":"KH011","tree":{"p":"KH011","u":[{"s":null,"k":[{"p":"KH012","u":[]},{"p":"KH004","u":[{"s":"KH005","k":[{"p":"KH006","u":[]},{"p":"KH007","u":[]},{"p":"KH008","u":[{"s":"KH001","k":[{"p":"KH002","u":[{"s":"L027","k":[]}]}]}]}]}]},{"p":"KH013","u":[]}]}]},"count":11,"t":"Хасановы","te":"The Khasanovs"},{"id":"AG003","tree":{"p":"AG003","u":[{"s":null,"k":[{"p":"AG001","u":[{"s":"AG006","k":[]},{"s":null,"k":[{"p":"AG002","u":[{"s":"L027","k":[{"p":"L089","u":[]},{"p":"L090","u":[]}]}]},{"p":"AG005","u":[]}]}]}]}]},"count":8,"t":"Агафоновы","te":"Agafonovs"},{"id":"DR014","tree":{"p":"DR014","u":[{"s":"DR015","k":[]},{"s":null,"k":[{"p":"DR016","u":[{"s":null,"k":[{"p":"DR017","u":[]},{"p":"DR018","u":[]},{"p":"DR019","u":[]}]}]}]}]},"count":6,"t":"Дружинины","te":"The Druzhinins"},{"id":"ME003","tree":{"p":"ME003","u":[{"s":null,"k":[{"p":"ME001","u":[{"s":null,"k":[{"p":"ME006","u":[]}]}]},{"p":"ME002","u":[]},{"p":"ME005","u":[]}]}]},"count":5,"t":"Мехнины Солдатовские","te":"Mekhnins of Soldatovo","loose":1}];
+const SW=148, GAP=30, SIB=26, ROW=362, MID=62, FOOT=720, PAD=140, SAG=6;
+const NS='http://www.w3.org/2000/svg';
+const LSKEY='familytree-lang';
+let LANG=localStorage.getItem(LSKEY)||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en');
+
+const I18N={
+  ru:{h1:'Гобелен рода <em>Лухнёвых</em>',title:'Гобелен рода Лухнёвых',tree:'Дерево',people:'Люди',
+    map:'Карта',stories:'Истории',photos:'Снимки',fit:'Всё полотно',find:'Найти на гобелене',
+    wall:'Полотно',motto:'ПОМНИМ ВСЕХ',from:'потомство: ',loose:'связь с главным древом не доказана',
+    intree:'В дереве',dossier:'Досье',also:'Вышит ещё здесь: ',again:'уже есть на полотне',
+    guess:'связь с родителями предположительная — ветка пунктиром',
+    sub:'полотен: {w} · людей: {p} · пунктир — связь не доказана · лица без снимков условные',
+    hint:'тяните мышью · щипок или Ctrl + колесо — масштаб · щелчок по лицу — кто это'},
+  en:{h1:'The <em>Lukhnev</em> family tapestry',title:'The Lukhnev family tapestry',tree:'Tree',people:'People',
+    map:'Map',stories:'Stories',photos:'Photos',fit:'Whole cloth',find:'Find on the tapestry',
+    wall:'Cloth',motto:'WE REMEMBER THEM ALL',from:'descendants of ',loose:'not yet proven to join the main tree',
+    intree:'In the tree',dossier:'Dossier',also:'Also stitched on: ',again:'already on this cloth',
+    guess:'the link to the parents is presumed — dotted branch',
+    sub:'cloths: {w} · people: {p} · dotted means unproven · faces without a photo are imagined',
+    hint:'drag to move · pinch or Ctrl + wheel to zoom · click a face to see who it is'}};
+const T=k=>I18N[LANG][k];
+
+const svg=document.getElementById('cloth'), card=document.getElementById('card'),
+      pick=document.getElementById('wallpick'), find=document.getElementById('q');
+let view={x:0,y:0,k:1}, layer, wall=WALLS[0], box, pos={}, edgesTo={}, selected=null, ids=0;
+
+const names=id=>{const r=PEOPLE[id];return (LANG==='en'&&r.ne)?r.ne:r.n};
+const maiden=id=>{const r=PEOPLE[id];return (LANG==='en'&&r.me)?r.me:(r.m||'')};
+const full=id=>{const r=PEOPLE[id], n=names(id);
+  const last=n.length>1?n[n.length-1]:'', rest=n.length>1?n.slice(0,-1):n;
+  return [last,...rest].filter(Boolean).join(' ')+(r.y?', '+r.y:'')};
+const plural=n=>{if(LANG==='en')return n===1?'person':'people';
+  const a=n%100,b=n%10;return (a>10&&a<20)?'человек':(b>=2&&b<=4)?'человека':'человек'};
+const jig=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h/9973};
+const rnd=seed=>{let a=Math.floor(seed*2147483600)+17;return()=>(a=a*48271%2147483647)/2147483647};
+const f=v=>Math.round(v*10)/10;
+
+function el(tag,attrs,parent){
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs)e.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(e);
+  return e;
+}
+function text(parent,str,attrs){const t=el('text',attrs,parent);t.textContent=str;return t}
+
+function arrange(n){
+  const sp=(n.u||[]).map(u=>u.s).filter(Boolean);
+  return sp.length>1?[sp[0],n.p,...sp.slice(1)]:[n.p,...sp];
+}
+function measure(n){
+  n.arr=arrange(n);
+  n.self=n.arr.length*SW+(n.arr.length-1)*GAP;
+  n.kids=[];
+  (n.u||[]).forEach((u,i)=>u.k.forEach(c=>{c.union=i;c.parent=n;n.kids.push(c)}));
+  let w=0;
+  n.kids.forEach((c,i)=>{w+=measure(c)+(i?SIB+(n.kids[i-1].union!==c.union?26:0):0)});
+  n.size=n.kids.reduce((a,c)=>a+c.size,n.arr.length);
+  n.kw=w;
+  n.w=Math.max(n.self,w);
+  return n.w;
+}
+const slotX=(n,i)=>n.ux+i*(SW+GAP)+SW/2;
+function knotRel(n,u){
+  const me=n.arr.indexOf(n.p);
+  if(!u.s)return me*(SW+GAP)+SW/2;
+  const j=n.arr.indexOf(u.s), i=j>me?j:j+1;
+  return i*(SW+GAP)-GAP/2;
+}
+function place(n,left,depth){
+  n.y=-depth*ROW;
+  let x=left+(n.w-n.kw)/2;
+  n.kids.forEach((c,i)=>{
+    if(i)x+=SIB+(n.kids[i-1].union!==c.union?26:0);
+    place(c,x,depth+1);x+=c.w});
+  if(n.kids.length){
+    const heavy=n.kids.reduce((a,c)=>a+c.size*c.size,0);
+    const mid=n.kids.reduce((a,c)=>a+c.ax*c.size*c.size,0)/heavy;
+    const used=n.u.filter(u=>u.k.length);
+    const rel=used.reduce((a,u)=>a+knotRel(n,u),0)/used.length;
+    n.ux=Math.min(Math.max(mid-rel,left),left+n.w-n.self);
+  }else n.ux=left+(n.w-n.self)/2;
+  n.ax=slotX(n,n.arr.indexOf(n.p));
+}
+
+const bez=([a,b,c,d],t)=>{const u=1-t;return [0,1].map(i=>
+  u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i])};
+function trace(seg,phase){
+  const dx=seg[3][0]-seg[0][0], dy=seg[3][1]-seg[0][1], span=Math.hypot(dx,dy)||1;
+  const n=Math.max(8,Math.round(span/11)), raw=[], at=[0];
+  const amp=Math.min(22,Math.max(0,span-150)*.05), waves=Math.max(1.5,span/260);
+  for(let j=0;j<=n;j++){
+    const t=j/n, p=bez(seg,t), off=amp*Math.sin(Math.PI*t)*Math.sin(Math.PI*waves*t+phase);
+    raw.push([p[0]-dy/span*off,p[1]+dx/span*off]);
+  }
+  for(let i=1;i<raw.length;i++)
+    at.push(at[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));
+  const total=at[at.length-1]||1;
+  return raw.map((p,i)=>{
+    const a=raw[Math.max(0,i-1)], b=raw[Math.min(raw.length-1,i+1)];
+    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+    return {x:p[0],y:p[1],tx:(b[0]-a[0])/l,ty:(b[1]-a[1])/l,s:at[i],t:at[i]/total};
+  });
+}
+const flank=(pts,k)=>pts.map(q=>`${f(q.x-q.ty*q.w*k)} ${f(q.y+q.tx*q.w*k)}`);
+
+function limb(g,seg,w0,w1,seed){
+  const R=rnd(seed), ph=R()*6, pts=trace(seg,ph);
+  pts.forEach(q=>{q.w=(w0+(w1-w0)*q.t)*(1+.09*Math.sin(q.s/23+ph)+.06*Math.sin(q.s/9+ph*2))});
+  const e=el('g',{class:'limb'},g);
+  const outline='M'+flank(pts,.5).join('L')+'L'+flank(pts,-.5).reverse().join('L')+'Z';
+  el('path',{d:outline,class:'cast',transform:'translate(5 7)'},e);
+  el('path',{d:outline,class:'bark'},e);
+  const w=(w0+w1)/2;
+  el('path',{d:'M'+flank(pts,-.24).join('L'),class:'shade','stroke-width':f(w*.3)},e);
+  el('path',{d:'M'+flank(pts,.2).join('L'),class:'hl','stroke-width':f(w*.18)},e);
+  let cracks='';
+  for(let i=2;i<pts.length-2;i+=2){
+    const q=pts[i], off=(R()-.5)*q.w*.72, len=5+R()*12;
+    cracks+=`M${f(q.x-q.ty*off)} ${f(q.y+q.tx*off)}q${f(q.tx*len/2+(R()-.5)*4)} ${
+      f(q.ty*len/2+(R()-.5)*4)} ${f(q.tx*len)} ${f(q.ty*len)}`;
+  }
+  el('path',{d:cracks,class:'crack'},e);
+  for(let i=5+Math.floor(R()*6);i<pts.length-3;i+=10+Math.floor(R()*10)){
+    const q=pts[i];
+    if(q.w<10)continue;
+    el('ellipse',{cx:f(q.x),cy:f(q.y),rx:f(q.w*.28),ry:f(q.w*.15),class:'knot',
+      transform:`rotate(${f(Math.atan2(q.ty,q.tx)*180/Math.PI)} ${f(q.x)} ${f(q.y)})`},e);
+  }
+  return {g:e,pts};
+}
+
+function sprig(bag,R,x,y,ang){
+  const n=3+Math.floor(R()*3), step=6.5;
+  bag.thin+=`M${f(x)} ${f(y)}l${f(Math.cos(ang)*n*step)} ${f(Math.sin(ang)*n*step)}`;
+  for(let i=0;i<=n;i++){
+    const bx=x+Math.cos(ang)*i*step, by=y+Math.sin(ang)*i*step, len=16-i*1.3;
+    (i===n?[0]:[-.66,.66]).forEach(turn=>{
+      const a=ang+turn, ex=bx+Math.cos(a)*len, ey=by+Math.sin(a)*len;
+      const nx=-Math.sin(a)*3, ny=Math.cos(a)*3, cx=(bx+ex)/2, cy=(by+ey)/2;
+      bag.leaf+=`M${f(bx)} ${f(by)}Q${f(cx+nx)} ${f(cy+ny)} ${f(ex)} ${f(ey)}Q${
+        f(cx-nx)} ${f(cy-ny)} ${f(bx)} ${f(by)}Z`;
+    });
+  }
+}
+function twig(bag,R,x,y,ang,len,deep){
+  const bend=(R()-.5)*1.1;
+  const mx=x+Math.cos(ang+bend)*len*.55, my=y+Math.sin(ang+bend)*len*.55;
+  const ex=x+Math.cos(ang)*len, ey=y+Math.sin(ang)*len-len*.18;
+  bag[deep?'mid':'thin']+=`M${f(x)} ${f(y)}Q${f(mx)} ${f(my)} ${f(ex)} ${f(ey)}`;
+  if(deep){
+    [.42,.68].forEach((t,i)=>{
+      const u=1-t, px=u*u*x+2*u*t*mx+t*t*ex, py=u*u*y+2*u*t*my+t*t*ey;
+      twig(bag,R,px,py,ang+(i?1:-1)*(.55+R()*.5),len*(.36+R()*.2),deep-1);
+    });
+  }
+  if(R()<(deep?.34:.14))sprig(bag,R,ex,ey,Math.atan2(ey-my,ex-mx));
+}
+function twigs(bag,pts,seed){
+  const R=rnd(seed), total=pts[pts.length-1].s;
+  let next=24+R()*30, turn=R()<.5?1:-1;
+  pts.forEach(q=>{
+    if(q.s<next||q.s>total-36)return;
+    next+=34+R()*R()*130;if(R()<.75)turn=-turn;
+    let ang=Math.atan2(q.ty,q.tx)+turn*(.65+R()*.7);
+    if(Math.sin(ang)>.3)ang=-ang;
+    twig(bag,R,q.x,q.y,ang,18+R()*R()*96+q.w,1);
+  });
+}
+
+function leaf(g,x,y,angle,size,cls){
+  const l=el('g',{transform:`translate(${f(x)} ${f(y)}) rotate(${f(angle)}) scale(${size})`},g);
+  el('path',{d:'M0 0C5 -9 16 -8 23 0C16 8 5 9 0 0Z',class:cls||'leaf'},l);
+  el('path',{d:'M2 0L19 0',class:'vein'},l);
+}
+function berries(g,x,y,size){
+  const b=el('g',{transform:`translate(${f(x)} ${f(y)}) scale(${size})`},g);
+  leaf(b,0,-2,-150,.8);leaf(b,0,-2,-30,.8);
+  [[-6,2],[6,2],[0,-3],[-3,9],[4,9]].forEach(([cx,cy])=>{
+    el('circle',{cx,cy,r:4.6,class:'berry'},b);
+    el('circle',{cx:cx-1.4,cy:cy-1.5,r:1.2,class:'glint'},b)});
+}
+function cord(g,d){el('path',{d,class:'cord'},g);el('path',{d,class:'cord twist'},g)}
+
+let TILE;
+function tile(){
+  if(TILE)return TILE;
+  const S=512, c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d'), R=rnd(.4217);
+  x.fillStyle='#1c2922';x.fillRect(0,0,S,S);
+  const tones=['46,66,52','10,16,12','30,46,46','58,66,46','6,10,8'];
+  for(let i=0;i<300;i++){
+    const px=R()*S, py=R()*S, r=12+R()*62, tone=tones[Math.floor(R()*tones.length)], a=.08+R()*.2;
+    for(const dx of [-S,0,S])for(const dy of [-S,0,S]){
+      const cx=px+dx, cy=py+dy;
+      if(cx+r<0||cx-r>S||cy+r<0||cy-r>S)continue;
+      const g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      g.addColorStop(0,`rgba(${tone},${a})`);g.addColorStop(1,`rgba(${tone},0)`);
+      x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);
+    }
+  }
+  x.fillStyle='rgba(255,250,225,.035)';for(let i=0;i<S;i+=4)x.fillRect(0,i,S,1);
+  x.fillStyle='rgba(0,0,0,.14)';for(let i=0;i<S;i+=4)x.fillRect(i,0,1,S);
+  for(let i=0;i<2800;i++){
+    x.fillStyle=R()<.5?'rgba(190,200,160,.09)':'rgba(0,0,0,.24)';
+    x.fillRect(R()*S,R()*S,2+R()*9,1);
+  }
+  return TILE=c.toDataURL('image/png');
+}
+function defs(){
+  const d=el('defs',{},svg);
+  const weave=el('pattern',{id:'weave',width:512,height:512,patternUnits:'userSpaceOnUse'},d);
+  el('image',{width:512,height:512,href:tile()},weave);
+  const grain=el('pattern',{id:'grain',width:4,height:4,patternUnits:'userSpaceOnUse'},d);
+  el('path',{d:'M0 .5H4',stroke:'#f4e6c0','stroke-opacity':'.1','stroke-width':1},grain);
+  el('path',{d:'M2 0V4',stroke:'#1a1008','stroke-opacity':'.22','stroke-width':1},grain);
+  const fade=el('radialGradient',{id:'fade'},d);
+  [['0%','#fff'],['74%','#fff'],['100%','#000']].forEach(([offset,c])=>
+    el('stop',{offset,'stop-color':c},fade));
+  const soft=el('mask',{id:'soft',maskContentUnits:'objectBoundingBox'},d);
+  el('ellipse',{cx:.5,cy:.5,rx:.5,ry:.5,fill:'url(#fade)'},soft);
+}
+function backdrop(g){
+  el('rect',{x:box.x-4000,y:box.y-4000,width:box.w+8000,height:box.h+8000,fill:'url(#weave)'},g);
+}
+
+function crest(g,cx,top){
+  const s=el('g',{transform:`translate(${f(cx)} ${top})`},g);
+  const shield='M-62 0H62V78C62 122 30 146 0 158C-30 146 -62 122 -62 78Z';
+  el('path',{d:shield,class:'cast',transform:'translate(5 7)'},s);
+  el('path',{d:shield,class:'crest-field'},s);
+  el('path',{d:shield,class:'crest-stitch',transform:'translate(0 9) scale(.86 .89)'},s);
+  el('path',{d:'M0 108V34M0 78C-16 70 -26 60 -32 42M0 78C16 70 26 60 32 42M0 56C-8 50 -14 42 -16 28M0 56C8 50 14 42 16 28',class:'crest-tree'},s);
+  [[0,28],[-32,38],[32,38],[-17,23],[17,23]].forEach(([x,y])=>berries(s,x,y,.75));
+  el('path',{d:'M-42 112q10-9 21 0t21 0t21 0t21 0',class:'wave'},s);
+  el('path',{d:'M-32 128q8-8 16 0t16 0t16 0t16 0',class:'wave'},s);
+}
+function scroll(g,cx,y,half,h){
+  [-1,1].forEach(s=>el('path',{class:'scroll back',d:
+    `M${cx+s*(half-8)} ${y+6}C${cx+s*(half+16)} ${y-6} ${cx+s*(half+30)} ${y+12} ${cx+s*(half+18)} ${y+20}`
+    +`L${cx+s*(half+30)} ${y+h+12}L${cx+s*(half+12)} ${y+h+5}L${cx+s*(half+2)} ${y+h+14}L${cx+s*(half-10)} ${y+h-4}Z`},g));
+  el('path',{class:'scroll',d:`M${cx-half} ${y}Q${cx} ${y+2*SAG} ${cx+half} ${y}L${cx+half} ${y+h}`
+    +`Q${cx} ${y+h+2*SAG} ${cx-half} ${y+h}Z`},g);
+}
+function header(g,root){
+  const cx=root.ux+root.self/2, top=392;
+  crest(g,cx,top);
+  const half=LANG==='en'?190:116, y=top+146;
+  scroll(g,cx,y,half,30);
+  const id='tp'+(++ids);
+  el('path',{id,d:`M${cx-half} ${y+21}Q${cx} ${y+21+2*SAG} ${cx+half} ${y+21}`,fill:'none'},g);
+  const motto=el('text',{class:'motto'},g);
+  el('textPath',{href:'#'+id,startOffset:'50%'},motto).textContent=T('motto');
+  text(g,(LANG==='en'?wall.te:wall.t).toLocaleUpperCase(LANG),{x:cx,y:top+246,class:'title'});
+  const who=full(wall.id), n=wall.count;
+  text(g,`${T('from')}${who} · ${n} ${plural(n)}${wall.loose?' · '+T('loose'):''}`,
+    {x:cx,y:top+276,class:'subtitle'});
+  [-1,1].forEach(side=>{
+    const R=rnd(jig(wall.id+side)), bag={mid:'',thin:'',leaf:''};
+    twig(bag,R,cx+side*(half+34),y+20,side>0?-.15:Math.PI+.15,120,1);
+    twig(bag,R,cx+side*(half+34),y+24,side>0?.18:Math.PI-.18,80,1);
+    shoots(g,bag);
+  });
+}
+function shoots(g,bag){
+  el('path',{d:bag.mid,class:'twig mid'},g);
+  el('path',{d:bag.thin,class:'twig thin'},g);
+  el('path',{d:bag.leaf,class:'sprig'},g);
+}
+
+function trunk(g,bag,root){
+  const cx=root.ux+root.self/2;
+  const u=(root.u||[]).find(u=>u.k.length&&u.s);
+  const tx=u?root.ux+knotRel(root,u):slotX(root,root.arr.indexOf(root.p));
+  [[-270,470],[-165,520],[170,522],[278,466]].forEach(([dx,y],i)=>{
+    const from=cx+(dx<0?-16:16);
+    const r=limb(g,[[from,372],[cx+dx*.28,470],[cx+dx*.72,404],[cx+dx,y]],32,4,jig(wall.id+i));
+    twigs(bag,r.pts,jig('root'+wall.id+i));
+  });
+  const t=limb(g,[[cx,446],[cx+22,340],[tx-20,200],[tx,root.y+MID+24]],76,34,jig(wall.id));
+  twigs(bag,t.pts,jig('trunk'+wall.id));
+}
+function branches(g,cords,bag,n){
+  const y=n.y, me=n.arr.indexOf(n.p), px=slotX(n,me);
+  (n.u||[]).forEach((u,ui)=>{
+    let kx=px;
+    if(u.s){
+      const j=n.arr.indexOf(u.s), sx=slotX(n,j), dir=sx>px?1:-1;
+      kx=n.ux+knotRel(n,u);
+      if(Math.abs(j-me)===1){
+        cord(cords,`M${px+40*dir} ${y+MID+30}Q${(px+sx)/2} ${y+MID+52} ${sx-40*dir} ${y+MID+30}`);
+        berries(cords,(px+sx)/2,y+MID+40,.85);
+      }else{
+        cord(cords,`M${px} ${y+196}C${px} ${y+268} ${sx} ${y+268} ${sx} ${y+196}`);
+        berries(cords,kx,y+250,.85);
+      }
+    }
+    if(!u.k.length)return;
+    const firm=u.k.some(c=>!PEOPLE[c.p].guess);
+    const fork=firm?y-30-ui*18:y+MID-46, total=u.k.reduce((a,c)=>a+c.size,0);
+    const wide=Math.min(42,12+4.4*Math.sqrt(total));
+    let stem=null;
+    if(firm){
+      stem=limb(g,[[kx,y+MID+22],[kx+10,y+MID-20],[kx-10,fork+34],[kx,fork]],
+        wide*1.08,wide*.86,jig(n.p+'s'+ui));
+      twigs(bag,stem.pts,jig(n.p+'w'+ui));
+    }
+    u.k.forEach(c=>{
+      const cx=c.ax, cy=c.y+MID+36, sway=(jig(c.p)-.5)*54;
+      const seg=[[kx,fork+6],[kx+sway,fork-92],[cx-sway,cy+124],[cx,cy]];
+      if(PEOPLE[c.p].guess){
+        const dots=el('path',{class:'guessline',
+          d:`M${seg[0]}C${seg[1]} ${seg[2]} ${seg[3]}`},g);
+        edgesTo[c.p]=stem?[stem.g,dots]:[dots];
+      }else{
+        const w0=Math.min(wide*.86,11+4.2*Math.sqrt(c.size));
+        const b=limb(g,seg,w0,Math.max(7,w0*.55),jig(c.p));
+        twigs(bag,b.pts,jig(c.p+'t'));
+        edgesTo[c.p]=[stem.g,b.g];
+      }
+    });
+  });
+  n.kids.forEach(c=>branches(g,cords,bag,c));
+}
+
+const CLOTHES=['#3f5878','#74403a','#7d6c37','#47623f','#5d4262','#2f5e62'];
+const HATS=['#4d6790','#86433a','#93803c','#56724a','#6f4d74','#3d6a74'];
+const HAIR=['#5b432e','#7d5c33','#3b2c22','#9c7b47','#8d877b'];
+const one=(list,R)=>list[Math.floor(R()*list.length)];
+
+function collar(g,cx,cy,rx,ry){
+  for(let i=0;i<9;i++){
+    const a=(18+i*18)*Math.PI/180, x=cx+Math.cos(a)*rx, y=cy+Math.sin(a)*ry;
+    leaf(g,x,y,18+i*18+(i%2?24:-18),.62,i%2?'goldleaf dim':'goldleaf');
+  }
+}
+function bust(g,r,id,born){
+  const R=rnd(jig(id+'face'));
+  const small=born>=2009, flip=R()<.5?-1:1;
+  const s=el('g',{transform:`translate(0 ${small?18:0}) scale(${(small?.84:1)*flip} ${small?.84:1})`},g);
+  const p=(d,fill,extra)=>el('path',Object.assign({d,fill,class:'edge'},extra||{}),s);
+  const line=(d,cls)=>el('path',{d,class:cls||'ln'},s);
+  const cloth=one(CLOTHES,R), hat=one(HATS,R), hair=born<1900&&R()<.3?'#8d877b':one(HAIR,R);
+  const woman=r.s==='Ж', kind=Math.floor(R()*4);
+  if(woman&&kind!==1)p('M-15 40C-24 58 -20 80 -14 88L-6 70L10 70L15 90C24 78 22 54 15 40Z',hair);
+  p('M-40 118C-38 94 -24 82 -9 77L11 77C27 82 38 94 40 118Z',cloth);
+  el('path',{d:'M11 77C27 82 38 94 40 118L18 118C22 101 18 87 11 77Z',class:'umbra'},s);
+  el('path',{d:'M-32 98C-28 88 -19 83 -11 80',class:'sheen'},s);
+  line('M-22 92Q-18 104 -20 118M23 92Q19 104 21 118','fold-line');
+  p('M-7 62L-7 80Q1 87 10 80L9 60Z','#b39473');
+  p('M-14 42C-15 54 -14 63 -9 70C-5 75 2 76 6 73C12 68 15 59 15 48C15 34 8 28 0 28C-9 28 -14 33 -14 42Z','#ccb08c');
+  el('path',{d:'M5 30C13 33 15 41 15 48C15 59 12 68 6 73C10 63 11 55 10 46C10 38 8 33 5 30Z',class:'umbra'},s);
+  el('ellipse',{cx:7,cy:58,rx:4.5,ry:6,class:'blush'},s);
+  line('M-11 44q4 -3 8 -1M3 43q4 -2 8 1');
+  el('ellipse',{cx:-7,cy:49,rx:2.6,ry:1.5,class:'eye'},s);
+  el('ellipse',{cx:6,cy:49,rx:2.6,ry:1.5,class:'eye'},s);
+  line('M-2 47Q-3 54 -6 59Q-4 61 -1 60');
+  line(woman?'M-7 66q4 -2 7 0q-3 3 -7 0':'M-8 66q5 2 9 -1');
+  if(!woman){
+    p('M-15 45C-18 26 14 20 17 44L15 58C13 46 11 36 0 36C-8 36 -13 40 -15 45Z',hair);
+    if(born<1915&&R()<.6)
+      p('M-10 62C-12 78 -4 88 2 88C10 86 14 76 12 62C9 70 5 71 2 69C-2 66 -6 68 -10 62Z',hair);
+    if(kind===0){
+      p('M-17 37C-20 16 18 11 20 36C12 28 -8 28 -17 37Z',hat);
+      line('M-17 34Q2 22 20 34','roll');
+      p('M16 28C32 34 34 56 24 70L18 66C25 52 24 40 14 35Z',hat);
+    }else if(kind===1){
+      p('M-22 35C-18 17 18 15 22 31C10 28 -10 30 -22 35Z',hat);
+      line('M12 22C22 4 34 2 40 10C30 8 22 14 16 25','feather');
+    }else if(kind===2){
+      p('M-17 35C-18 8 19 6 18 33C8 28 -8 28 -17 35Z',hat);
+      line('M-18 35Q0 25 19 33','fur');
+    }else line('M-15 37Q1 29 16 37','band');
+  }else if(kind===1){
+    p('M-18 46C-26 14 24 10 19 48C22 66 14 76 5 80L12 62C15 46 11 32 0 32C-11 32 -15 46 -11 62L-5 79C-17 74 -23 62 -18 46Z',hat);
+    p('M-6 77L-12 92L1 82L10 94L6 77Z',hat);
+    [[-16,40],[-9,23],[6,22],[15,36],[17,56]].forEach(([cx,cy])=>el('circle',{cx,cy,r:1.7,class:'dot'},s));
+  }else{
+    p('M-15 44C-16 24 16 22 16 46C12 36 6 33 -2 34C-9 35 -13 38 -15 44Z',hair);
+    if(kind===0){
+      p('M-12 33L17 -14L19 36C10 28 -2 28 -12 33Z',hat);
+      p('M17 -14C38 8 36 44 27 70C26 44 24 20 17 -6Z','#d9d2bb',{opacity:.72});
+      line('M-12 33Q4 25 19 36','band');
+    }else if(kind===2){
+      p('M-17 42C-19 14 22 14 20 44L26 92L13 78C15 46 8 32 -2 32C-10 32 -14 38 -14 48Z','#d3ccb4');
+      line('M-14 33Q2 24 17 35','band');
+    }else{
+      line('M-15 36Q1 27 16 37','band');
+      p('M-6 31L-3 21L1 29L5 20L9 31Z','#b8964c');
+      el('circle',{cx:1,cy:32,r:2.4,class:'berry'},s);
+    }
+  }
+  collar(s,0,80,23,17);
+  el('ellipse',{cx:0,cy:66,rx:38,ry:52,fill:'url(#grain)'},s);
+}
+
+function curved(g,str,base,cls){
+  const id='tp'+(++ids);
+  el('path',{id,d:`M-66 ${base}Q0 ${base+2*SAG} 66 ${base}`,fill:'none'},g);
+  const t=el('text',{class:cls},g);
+  el('textPath',{href:'#'+id,startOffset:'50%'},t).textContent=str;
+  const len=t.getComputedTextLength();
+  if(len>124)t.style.fontSize=f(parseFloat(getComputedStyle(t).fontSize)*124/len)+'px';
+}
+
+function person(g,id,x,y,repeat){
+  const r=PEOPLE[id];
+  const p=el('g',{transform:`translate(${f(x)} ${y})`,class:'person'+(repeat?' repeat':''),
+    'data-id':id,tabindex:0,role:'button','aria-label':full(id)},g);
+  el('ellipse',{cx:0,cy:MID,rx:50,ry:60,class:'halo'},p);
+  const born=parseInt((r.y||'').match(/\d{4}/),10)||0;
+  if(r.img){
+    el('ellipse',{cx:0,cy:MID,rx:48,ry:58,class:'backing'},p);
+    const im=el('image',{x:-46,y:6,width:92,height:112,preserveAspectRatio:'xMidYMid slice',
+      mask:'url(#soft)'},p);
+    im.setAttribute('href',r.img);
+    el('ellipse',{cx:0,cy:MID,rx:44,ry:54,fill:'url(#grain)'},p);
+    collar(p,0,66,41,45);
+  }else if(r.s==='М'||r.s==='Ж')bust(p,r,id,born);
+  else berries(p,0,MID,2.6);
+
+  const lines=names(id), ma=maiden(id), top=110;
+  const h=22+(lines.length-1)*13+(ma?12:0)+(r.y?14:0);
+  scroll(p,0,top,68,h);
+  let base=top+15;
+  lines.forEach((l,i)=>{if(i)base+=13;curved(p,l.toLocaleUpperCase(LANG),base,i?'nm nm2':'nm')});
+  if(ma){base+=12;curved(p,(LANG==='en'?'née ':'ур. ')+ma,base,'nm maiden')}
+  if(r.y){base+=14;curved(p,r.y,base,'yr')}
+  if(repeat)text(p,T('again'),{x:0,y:top+h+26,class:'again'});
+}
+
+function people(g,n){
+  n.arr.forEach((id,i)=>{
+    const x=slotX(n,i);
+    person(g,id,x,n.y,n.ref);
+    if(!n.ref&&!pos[id])pos[id]={x,y:n.y,node:n};
+  });
+  n.kids.forEach(c=>people(g,c));
+}
+
+function weave(){
+  svg.textContent='';pos={};edgesTo={};selected=null;card.hidden=true;ids=0;
+  defs();
+  layer=el('g',{id:'view'},svg);
+  const root=wall.tree;
+  measure(root);place(root,0,0);
+  let high=0;(function climb(n){high=Math.min(high,n.y);n.kids.forEach(climb)})(root);
+  const width=Math.max(root.w+2*PAD,1100);
+  box={x:root.w/2-width/2,y:high-110,w:width,h:FOOT+110-high};
+  backdrop(layer);
+  const shootsLayer=el('g',{},layer), limbs=el('g',{},layer), cords=el('g',{},layer);
+  const bag={mid:'',thin:'',leaf:''};
+  trunk(limbs,bag,root);
+  branches(limbs,cords,bag,root);
+  shoots(shootsLayer,bag);
+  header(layer,root);
+  people(el('g',{},layer),root);
+  box.cx=root.ux+root.self/2;
+  apply();
+}
+
+function apply(){layer.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`)}
+const size=()=>svg.getBoundingClientRect();
+function zoom(f,cx,cy){
+  const k=Math.min(3,Math.max(.06,view.k*f)), m=k/view.k;
+  view.x=cx-(cx-view.x)*m;view.y=cy-(cy-view.y)*m;view.k=k;apply();
+}
+function fit(){
+  const s=size(), k=Math.min(s.width/(box.w+60),s.height/(box.h+40));
+  view={k,x:s.width/2-(box.x+box.w/2)*k,y:s.height/2-(box.y+box.h/2)*k};apply();
+}
+function home(){
+  const s=size();
+  const k=s.width<640?.48:Math.min(.82,Math.max(.4,s.height/(ROW+700)));
+  view={k,x:s.width/2-box.cx*k,y:Math.max((ROW+24)*k,s.height-FOOT*k)};apply();
+}
+
+const pointers=new Map();
+let moved=0, downOn=null;
+svg.addEventListener('pointerdown',e=>{
+  if(!pointers.size){moved=0;downOn=e.target.closest('.person')}
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  svg.setPointerCapture(e.pointerId);svg.classList.add('drag');
+});
+svg.addEventListener('pointermove',e=>{
+  const was=pointers.get(e.pointerId);
+  if(!was)return;
+  const now={x:e.clientX,y:e.clientY}, dx=now.x-was.x, dy=now.y-was.y;
+  moved+=Math.abs(dx)+Math.abs(dy);
+  if(pointers.size===1){view.x+=dx;view.y+=dy;apply()}
+  else if(pointers.size===2){
+    const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+    const before=Math.hypot(was.x-other.x,was.y-other.y), after=Math.hypot(now.x-other.x,now.y-other.y);
+    const s=size();
+    view.x+=dx/2;view.y+=dy/2;
+    if(before>0)zoom(after/before,(now.x+other.x)/2-s.left,(now.y+other.y)/2-s.top);
+  }
+  pointers.set(e.pointerId,now);
+});
+function lift(e){
+  if(!pointers.delete(e.pointerId))return;
+  if(pointers.size)return;
+  svg.classList.remove('drag');
+  if(e.type==='pointerup'&&moved<7){
+    if(downOn)select(downOn.dataset.id);else unselect();
+  }
+}
+svg.addEventListener('pointerup',lift);
+svg.addEventListener('pointercancel',lift);
+svg.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const s=size();
+  if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX-s.left,e.clientY-s.top);
+  else{view.x-=e.deltaX;view.y-=e.deltaY;apply()}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,select'))return;
+  const s=size(), step=90;
+  if(e.key==='Escape')unselect();
+  else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('person')){
+    e.preventDefault();select(e.target.dataset.id)}
+  else if(e.key==='+'||e.key==='=')zoom(1.2,s.width/2,s.height/2);
+  else if(e.key==='-')zoom(1/1.2,s.width/2,s.height/2);
+  else if(e.key.startsWith('Arrow')){
+    e.preventDefault();
+    view.x+=e.key==='ArrowLeft'?step:e.key==='ArrowRight'?-step:0;
+    view.y+=e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0;apply()}
+});
+
+const wallsOf=id=>WALLS.filter(w=>{
+  const has=n=>n.p===id||(n.u||[]).some(u=>u.s===id||u.k.some(has));
+  return has(w.tree)});
+
+function unselect(){
+  selected=null;card.hidden=true;
+  svg.querySelectorAll('.sel,.lit').forEach(e=>e.classList.remove('sel','lit'));
+  history.replaceState(null,'','#w='+wall.id);
+}
+function select(id){
+  unselect();
+  selected=id;
+  svg.querySelectorAll(`.person[data-id="${id}"]`).forEach(e=>e.classList.add('sel'));
+  for(let n=pos[id]&&pos[id].node;n&&n.parent;n=n.parent)
+    (edgesTo[n.p]||[]).forEach(e=>e.classList.add('lit'));
+  const r=PEOPLE[id];
+  card.textContent='';
+  const add=(tag,str,cls)=>{const e=document.createElement(tag);e.textContent=str;
+    if(cls)e.className=cls;card.appendChild(e);return e};
+  const x=add('button','×','x');x.type='button';x.onclick=unselect;
+  add('h2',full(id));
+  if(maiden(id))add('p',(LANG==='en'?'née ':'ур. ')+maiden(id));
+  if(r.guess)add('p',T('guess'));
+  const links=add('div','','links');
+  const link=(href,label)=>{const a=document.createElement('a');a.className='chip';a.href=href;
+    a.textContent=label;links.appendChild(a)};
+  link('index.html#p='+encodeURIComponent(id),T('intree'));
+  if(r.dos)link('people.html#'+encodeURIComponent(id),T('dossier'));
+  const others=wallsOf(id).filter(w=>w!==wall);
+  if(others.length){
+    add('p',T('also'));
+    const more=add('div','','links');
+    others.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='chip';
+      b.textContent=(LANG==='en'?w.te:w.t)+' · '+names(w.id)[0];
+      b.onclick=()=>{show(w);centre(id)};more.appendChild(b)});
+  }
+  card.hidden=false;
+  history.replaceState(null,'','#w='+wall.id+'&p='+encodeURIComponent(id));
+}
+function centre(id){
+  const at=pos[id];if(!at)return;
+  const s=size(), k=Math.max(view.k,s.width<640?.7:.95);
+  view={k,x:s.width/2-at.x*k,y:s.height*.4-(at.y+110)*k};apply();
+  select(id);
+}
+function show(w){
+  wall=w;pick.value=w.id;weave();home();
+  history.replaceState(null,'','#w='+w.id);
+}
+
+function label(){
+  document.documentElement.lang=LANG;
+  document.title=T('title');
+  document.getElementById('h1').innerHTML=T('h1');
+  document.getElementById('sub').textContent=
+    T('sub').replace('{w}',WALLS.length).replace('{p}',Object.keys(PEOPLE).length);
+  [['treelink','tree'],['peoplelink','people'],['maplink','map'],['storieslink','stories'],
+   ['photoslink','photos'],['fit','fit']].forEach(([id,k])=>{document.getElementById(id).textContent=T(k)});
+  document.getElementById('hint').textContent=T('hint');
+  find.placeholder=T('find');find.setAttribute('aria-label',T('find'));
+  pick.setAttribute('aria-label',T('wall'));
+  pick.textContent='';
+  WALLS.forEach(w=>{const o=document.createElement('option');o.value=w.id;
+    o.textContent=`${LANG==='en'?w.te:w.t} · ${names(w.id)[0]} (${w.count})`;pick.appendChild(o)});
+  pick.value=wall.id;
+  const list=document.getElementById('names');list.textContent='';
+  Object.keys(PEOPLE).sort((a,b)=>full(a).localeCompare(full(b),LANG)).forEach(id=>{
+    const o=document.createElement('option');o.value=full(id);list.appendChild(o)});
+}
+function search(){
+  const q=find.value.trim().toLowerCase().replace(/ё/g,'е');
+  if(!q)return;
+  const norm=id=>full(id).toLowerCase().replace(/ё/g,'е');
+  const ids=Object.keys(PEOPLE);
+  const id=ids.find(i=>norm(i)===q)||ids.find(i=>q.split(/\s+/).every(w=>norm(i).includes(w)));
+  if(!id)return;
+  if(!pos[id])show(wallsOf(id)[0]);
+  centre(id);find.blur();
+}
+find.addEventListener('change',search);
+find.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+pick.addEventListener('change',()=>show(WALLS.find(w=>w.id===pick.value)));
+document.getElementById('zin').onclick=()=>zoom(1.25,size().width/2,size().height/2);
+document.getElementById('zout').onclick=()=>zoom(1/1.25,size().width/2,size().height/2);
+document.getElementById('fit').onclick=fit;
+document.getElementById('lang').value=LANG;
+document.getElementById('lang').onchange=e=>{
+  LANG=e.target.value;localStorage.setItem(LSKEY,LANG);
+  const keep={...view}, who=selected;
+  label();weave();view=keep;apply();
+  if(who)select(who);
+};
+
+function open(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  const id=h.get('p');
+  const want=WALLS.find(w=>w.id===h.get('w'))||(id&&PEOPLE[id]&&wallsOf(id)[0])||WALLS[0];
+  show(want);
+  if(id&&PEOPLE[id])centre(id);
+}
+label();
+if(WALLS.length)open();
+</script>
+</body>
+</html>
